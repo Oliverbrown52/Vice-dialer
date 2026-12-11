@@ -1331,6 +1331,18 @@
       border-color: var(--vice-cyan);
     }
 
+    .explore-text-btn {
+      background: linear-gradient(135deg, rgba(0, 240, 255, 0.16) 0%, rgba(168, 85, 247, 0.2) 100%);
+      border-color: rgba(0, 240, 255, 0.42);
+      color: #a5f3fc;
+    }
+
+    .explore-text-btn:hover:not(:disabled) {
+      background: linear-gradient(135deg, rgba(0, 240, 255, 0.28) 0%, rgba(168, 85, 247, 0.3) 100%);
+      color: #ffffff;
+      border-color: var(--vice-cyan);
+    }
+
     .session-complete-banner {
       display: none;
       margin-top: 14px;
@@ -1446,7 +1458,7 @@
         </div>
       </div>
       <span id="centerBadge" class="brand-pill">CRM Dialer</span>
-      <span id="multiUserBadge" class="multi-user-pill" title="Batch sync at session end for zero-lag calling">Batch Sheet Sync</span>
+      <span id="multiUserBadge" class="multi-user-pill" title="Silent background auto-sync to Google Sheets">Silent Auto Sheet</span>
       <button type="button" id="notifBtn" class="notif-btn" onclick="requestReminderPermission()">Enable Alerts</button>
     </div>
   </div>
@@ -1535,7 +1547,7 @@ Apex Roofing | John Carter | +13055550142 | 742 Ocean Blvd, Miami | Interested i
             <span>ALL LEADS COMPLETED — CALL SESSION ENDED</span>
             <button type="button" class="btn-mini-del" onclick="document.getElementById('sessionCompleteBanner').style.display='none'">Dismiss</button>
           </div>
-          <div id="sessionCompleteSub" class="session-complete-sub">All leads in your queue have been dialed and synced cleanly to Google Sheets.</div>
+          <div id="sessionCompleteSub" class="session-complete-sub">All leads in your queue have been dialed and silently synced to Google Sheets.</div>
         </div>
       </section>
 
@@ -1599,7 +1611,7 @@ Apex Roofing | John Carter | +13055550142 | 742 Ocean Blvd, Miami | Interested i
           <div class="field-box field-box-comment">
             <div class="field-meta">
               <span class="field-label">comment</span>
-              <div id="leadCommentVal" class="lead-comment-val lead-comment-empty">No notes recorded yet.</div>
+              <div id="leadCommentVal" class="lead-comment-val lead-comment-empty"></div>
             </div>
             <button type="button" class="copy-btn" onclick="copyField('comment')">Copy</button>
           </div>
@@ -1643,7 +1655,7 @@ Apex Roofing | John Carter | +13055550142 | 742 Ocean Blvd, Miami | Interested i
         </div>
 
         <div class="footer-actions">
-          <button type="button" class="export-btn" onclick="syncAllLeadsBatchNow()">Sync All to Sheet Now</button>
+          <button type="button" class="export-btn explore-text-btn" onclick="exploreWithTextDownload()">Explore with Text</button>
           <button type="button" class="export-btn" onclick="exportLeadsCSV()">Export Leads CSV</button>
           <button type="button" class="export-btn" onclick="exportRemindersJSON()">Export Reminders JSON</button>
         </div>
@@ -1658,7 +1670,8 @@ Apex Roofing | John Carter | +13055550142 | 742 Ocean Blvd, Miami | Interested i
     const STORAGE_KEY = 'vice_crm_dialer_state_v2';
 
     let saveTimer = null;
-    let isBatchSyncing = false;
+    let silentSyncTimer = null;
+    let isSilentSyncing = false;
 
     function triggerInstantTel(phone) {
       const cleanPhone = sanitizeTel(phone);
@@ -1708,7 +1721,7 @@ Apex Roofing | John Carter | +13055550142 | 742 Ocean Blvd, Miami | Interested i
       const banner = document.getElementById('sessionCompleteBanner');
       const sub = document.getElementById('sessionCompleteSub');
       const agent = state.centerName || 'Agent';
-      const msg = `${agent}: All ${totalCount} lead(s) finished and synced in one batch to Google Sheets.`;
+      const msg = `${agent}: All ${totalCount} lead(s) finished and auto-synced to Google Sheets.`;
       if (sub) sub.textContent = msg;
       if (banner) banner.style.display = 'block';
       playCompletionTone();
@@ -1788,9 +1801,59 @@ Apex Roofing | John Carter | +13055550142 | 742 Ocean Blvd, Miami | Interested i
       return String(val || '').replace(/\s+/g, ' ').trim();
     }
 
-    async function syncAllLeadsBatchNow(onlyUnsynced = true) {
+    function sendLeadSilentToSheet(lead) {
       const key = (sessionStorage.getItem(SESSION_KEY_STORAGE) || '').trim();
-      if (!key || !state.leads.length || isBatchSyncing) return;
+      if (!key || !lead) return;
+
+      const nowStr = new Date().toLocaleString([], {
+        year: 'numeric', month: '2-digit', day: '2-digit',
+        hour: '2-digit', minute: '2-digit', second: '2-digit'
+      });
+
+      const q = new URLSearchParams({
+        action: 'log_lead',
+        align: 'left',
+        autoAdjust: 'true',
+        silent: '1',
+        key: cleanCellText(key),
+        sessionId: cleanCellText(getTabSessionId()),
+        centerName: cleanCellText(state.centerName || key),
+        loggedAt: nowStr,
+        businessname: cleanCellText(lead.businessname),
+        ownername: cleanCellText(lead.ownername),
+        phone: cleanCellText(lead.phone),
+        address: cleanCellText(lead.address),
+        comment: cleanCellText(getCombinedCommentText(lead)),
+        email: cleanCellText(lead.email),
+        status: cleanCellText(lead.status || 'Completed'),
+        lastDialedAt: cleanCellText(lead.lastDialedAt || nowStr)
+      });
+
+      lead.syncedToSheet = true;
+      const endpoint = `${LICENSE_SHEET_URL}?${q.toString()}`;
+
+      try {
+        if (typeof navigator !== 'undefined' && typeof navigator.sendBeacon === 'function') {
+          const sent = navigator.sendBeacon(endpoint);
+          if (sent) return;
+        }
+      } catch (e) {}
+
+      fetch(endpoint, { mode: 'no-cors', keepalive: true }).catch(() => {});
+    }
+
+    function scheduleSilentSheetSync(lead, delayMs = 120) {
+      if (!lead) return;
+      lead.syncedToSheet = false;
+      if (silentSyncTimer) clearTimeout(silentSyncTimer);
+      silentSyncTimer = setTimeout(() => {
+        silentSyncAllPending(true);
+      }, delayMs);
+    }
+
+    function silentSyncAllPending(onlyUnsynced = true) {
+      const key = (sessionStorage.getItem(SESSION_KEY_STORAGE) || '').trim();
+      if (!key || !state.leads.length || isSilentSyncing) return;
 
       const targets = onlyUnsynced
         ? state.leads.filter(l => !l.syncedToSheet)
@@ -1798,42 +1861,14 @@ Apex Roofing | John Carter | +13055550142 | 742 Ocean Blvd, Miami | Interested i
 
       if (!targets.length) return;
 
-      isBatchSyncing = true;
-      const nowStr = new Date().toLocaleString([], {
-        year: 'numeric', month: '2-digit', day: '2-digit',
-        hour: '2-digit', minute: '2-digit', second: '2-digit'
-      });
-
-      const sessionId = cleanCellText(getTabSessionId());
-      const centerName = cleanCellText(state.centerName || key);
-      const cleanKey = cleanCellText(key);
-
+      isSilentSyncing = true;
       try {
-        const requests = targets.map(lead => {
-          const q = new URLSearchParams({
-            action: 'log_lead',
-            align: 'left',
-            key: cleanKey,
-            sessionId,
-            centerName,
-            loggedAt: nowStr,
-            businessname: cleanCellText(lead.businessname),
-            ownername: cleanCellText(lead.ownername),
-            phone: cleanCellText(lead.phone),
-            address: cleanCellText(lead.address),
-            comment: cleanCellText(lead.comment),
-            email: cleanCellText(lead.email),
-            status: cleanCellText(lead.status || 'Completed'),
-            lastDialedAt: cleanCellText(lead.lastDialedAt || nowStr)
-          });
-          lead.syncedToSheet = true;
-          return fetch(`${LICENSE_SHEET_URL}?${q.toString()}`, { mode: 'no-cors', keepalive: true }).catch(() => {});
-        });
-
+        for (const lead of targets) {
+          sendLeadSilentToSheet(lead);
+        }
         saveState();
-        await Promise.allSettled(requests);
       } finally {
-        isBatchSyncing = false;
+        isSilentSyncing = false;
       }
     }
 
@@ -2024,9 +2059,9 @@ Apex Roofing | John Carter | +13055550142 | 742 Ocean Blvd, Miami | Interested i
     function loadSampleLeads() {
       document.getElementById('rawData').value = [
         'businessname | ownername | phone | address | comment | email',
-        'Apex Roofing Solutions | | +13055550118 | 880 Collins Ave, Miami Beach | Asked for pricing deck | info@apexroofing.com',
-        'Blue Ridge Dental Care | | +13055550164 | 450 SW 7th St, Miami | Wants afternoon callback | frontdesk@blueridgedental.com',
-        'Summit Freight Logistics | | +13055550182 | 2100 NW 2nd Ave, Wynwood | High-intent multi-seat buyer | dispatch@summitfreight.com'
+        'Apex Roofing Solutions | | +13055550118 | 880 Collins Ave, Miami Beach | | info@apexroofing.com',
+        'Blue Ridge Dental Care | | +13055550164 | 450 SW 7th St, Miami | | frontdesk@blueridgedental.com',
+        'Summit Freight Logistics | | +13055550182 | 2100 NW 2nd Ave, Wynwood | | dispatch@summitfreight.com'
       ].join('\n');
       showWarn('');
     }
@@ -2110,6 +2145,7 @@ Apex Roofing | John Carter | +13055550142 | 742 Ocean Blvd, Miami | Interested i
       triggerInstantTel(cleanPhone);
       renderDialer();
       scheduleSaveState();
+      scheduleSilentSheetSync(lead, 150);
     }
 
     function clearCallLock() {
@@ -2173,12 +2209,13 @@ Apex Roofing | John Carter | +13055550142 | 742 Ocean Blvd, Miami | Interested i
         }
         renderDialer();
         scheduleSaveState();
+        scheduleSilentSheetSync(current, 80);
         if (current) fireHangupWebhook(current);
       } else {
         if (current) fireHangupWebhook(current);
         renderDialer();
         saveState();
-        syncAllLeadsBatchNow(true);
+        silentSyncAllPending(false);
         notifyQueueCompleted(state.leads.length);
       }
     }
@@ -2191,6 +2228,7 @@ Apex Roofing | John Carter | +13055550142 | 742 Ocean Blvd, Miami | Interested i
       state.callLocked = false;
       renderDialer();
       scheduleSaveState();
+      scheduleSilentSheetSync(current, 120);
     }
 
     function redialPrevious() {
@@ -2232,6 +2270,7 @@ Apex Roofing | John Carter | +13055550142 | 742 Ocean Blvd, Miami | Interested i
       document.getElementById('ownerEditRow').style.display = 'none';
       renderDialer();
       scheduleSaveState();
+      scheduleSilentSheetSync(lead, 200);
     }
 
     function findOwnerAndCeoAI() {
@@ -2288,13 +2327,14 @@ Apex Roofing | John Carter | +13055550142 | 742 Ocean Blvd, Miami | Interested i
       lead.extraNote = document.getElementById('callNote').value;
       lead.syncedToSheet = false;
       scheduleSaveState();
+      scheduleSilentSheetSync(lead, 600);
       const commentEl = document.getElementById('leadCommentVal');
       const combined = getCombinedCommentText(lead);
       if (combined) {
         commentEl.textContent = combined;
         commentEl.classList.remove('lead-comment-empty');
       } else {
-        commentEl.textContent = 'No notes recorded yet.';
+        commentEl.textContent = '';
         commentEl.classList.add('lead-comment-empty');
       }
     }
@@ -2339,7 +2379,7 @@ Apex Roofing | John Carter | +13055550142 | 742 Ocean Blvd, Miami | Interested i
       const cleanPhone = sanitizeTel(lead.phone);
       const phoneEl = document.getElementById('leadPhoneVal');
       if (cleanPhone) {
-        phoneEl.innerHTML = `<a href="tel:${cleanPhone}" onclick="state.callLocked=true;scheduleSaveState();renderDialer();">${escapeHtml(lead.phone)}</a>`;
+        phoneEl.innerHTML = `<a href="tel:${cleanPhone}" onclick="state.callLocked=true;scheduleSaveState();renderDialer();scheduleSilentSheetSync(state.leads[state.currentIndex],150);">${escapeHtml(lead.phone)}</a>`;
       } else {
         phoneEl.textContent = lead.phone || '—';
       }
@@ -2352,7 +2392,7 @@ Apex Roofing | John Carter | +13055550142 | 742 Ocean Blvd, Miami | Interested i
         commentEl.textContent = combined;
         commentEl.classList.remove('lead-comment-empty');
       } else {
-        commentEl.textContent = 'No notes recorded yet.';
+        commentEl.textContent = '';
         commentEl.classList.add('lead-comment-empty');
       }
 
@@ -2539,6 +2579,37 @@ Apex Roofing | John Carter | +13055550142 | 742 Ocean Blvd, Miami | Interested i
       });
     }
 
+    function exploreWithTextDownload() {
+      if (!state.leads.length) return;
+      const rows = state.leads.map((l, idx) => {
+        const biz = cleanCellText(l.businessname) || `Lead ${idx + 1}`;
+        const owner = cleanCellText(l.ownername) || '—';
+        const phone = cleanCellText(l.phone) || '—';
+        const addr = cleanCellText(l.address) || '—';
+        const note = cleanCellText(getCombinedCommentText(l)) || '—';
+        const email = cleanCellText(l.email) || '—';
+        const status = cleanCellText(l.status) || 'New';
+        const dialed = cleanCellText(l.lastDialedAt) || '—';
+        return [
+          `#${idx + 1} | ${biz}`,
+          `Owner: ${owner} | Phone: ${phone} | Status: ${status}`,
+          `Address: ${addr}`,
+          `Email: ${email} | Last Dialed: ${dialed}`,
+          `Note: ${note}`,
+          '------------------------------------------------------------'
+        ].join('\n');
+      });
+
+      const header = [
+        'VICE CRM PRO — TEXT DATA EXPLORER',
+        `Agent: ${cleanCellText(state.centerName || 'CRM Dialer')} | Total Leads: ${state.leads.length} | Exported: ${new Date().toLocaleString()}`,
+        '============================================================',
+        ''
+      ].join('\n');
+
+      downloadFile('vice_crm_leads_text.txt', header + rows.join('\n'), 'text/plain;charset=utf-8;');
+    }
+
     function exportLeadsCSV() {
       if (!state.leads.length) return;
       const header = ['businessname', 'ownername', 'phone', 'address', 'comment', 'email', 'status', 'lastDialedAt'];
@@ -2621,7 +2692,7 @@ Apex Roofing | John Carter | +13055550142 | 742 Ocean Blvd, Miami | Interested i
     });
 
     window.addEventListener('beforeunload', () => {
-      syncAllLeadsBatchNow(true);
+      silentSyncAllPending(true);
     });
 
     if (!sessionStorage.getItem(SESSION_KEY_STORAGE)) {
