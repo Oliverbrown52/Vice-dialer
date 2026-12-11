@@ -1,0 +1,2233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="azhar" />
+  <title>Phone.Systems Smart CRM Dialer — Vice VI Pro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #06030f;
+      --bg-surface: rgba(18, 9, 36, 0.86);
+      --bg-elevated: rgba(31, 15, 58, 0.74);
+      --bg-input: rgba(9, 4, 20, 0.94);
+      --border-subtle: rgba(255, 123, 196, 0.16);
+      --border-strong: rgba(0, 240, 255, 0.34);
+      --border-glow: rgba(255, 42, 133, 0.5);
+      --text-primary: #fdf4ff;
+      --text-secondary: #c4b5fd;
+      --text-muted: #8b7ab8;
+      --vice-pink: #ff2a85;
+      --vice-coral: #ff7b54;
+      --vice-cyan: #00f0ff;
+      --vice-purple: #a855f7;
+      --vice-emerald: #2dd4bf;
+      --vice-amber: #fbbf24;
+      --grad-primary: linear-gradient(135deg, #ff2a85 0%, #ff6b4a 52%, #f59e0b 100%);
+      --grad-primary-hover: linear-gradient(135deg, #ff4796 0%, #ff8266 52%, #fbbf24 100%);
+      --grad-ai: linear-gradient(135deg, rgba(255, 42, 133, 0.28) 0%, rgba(0, 240, 255, 0.22) 100%);
+      --shadow-card: 0 28px 65px -15px rgba(0, 0, 0, 0.85), 0 0 32px -14px rgba(255, 42, 133, 0.26), inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 10% 10%, rgba(255, 42, 133, 0.24) 0px, transparent 42%),
+        radial-gradient(circle at 90% 8%, rgba(0, 240, 255, 0.18) 0px, transparent 40%),
+        radial-gradient(circle at 50% 0%, rgba(168, 85, 247, 0.2) 0px, transparent 52%),
+        radial-gradient(circle at 85% 92%, rgba(255, 123, 84, 0.16) 0px, transparent 45%);
+      color: var(--text-primary);
+      padding: 18px 20px 48px;
+      max-width: 1340px;
+      margin: auto;
+      line-height: 1.45;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    #accessGate {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      background: radial-gradient(circle at top, #1b0b38 0%, #06030f 75%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .gate-card {
+      width: 100%;
+      max-width: 400px;
+      background: rgba(18, 9, 36, 0.96);
+      border: 1px solid rgba(255, 42, 133, 0.45);
+      border-radius: 20px;
+      padding: 28px 24px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85), 0 0 30px rgba(255, 42, 133, 0.25);
+      text-align: center;
+    }
+
+    .gate-tag {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: var(--vice-cyan);
+      text-transform: uppercase;
+    }
+
+    .gate-title {
+      margin: 8px 0 6px;
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    .gate-sub {
+      margin: 0 0 18px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    #licenseKeyInput {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 11px;
+      background: var(--bg-input);
+      border: 1px solid rgba(0, 240, 255, 0.35);
+      color: #ffffff;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      text-align: center;
+      letter-spacing: 0.08em;
+      margin-bottom: 12px;
+      outline: none;
+    }
+
+    #licenseKeyInput:focus {
+      border-color: var(--vice-pink);
+      box-shadow: 0 0 0 3px rgba(255, 42, 133, 0.2);
+    }
+
+    #verifyKeyBtn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 11px;
+      background: var(--grad-primary);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    #gateError {
+      margin-top: 12px;
+      font-size: 12.5px;
+      color: #fda4af;
+      min-height: 18px;
+    }
+
+    .vice-skyline-strip {
+      position: relative;
+      width: 100%;
+      height: 54px;
+      border-radius: 16px;
+      margin-bottom: 16px;
+      overflow: hidden;
+      background: linear-gradient(180deg, rgba(255, 42, 133, 0.2) 0%, rgba(255, 123, 84, 0.14) 55%, rgba(9, 4, 20, 0.94) 100%);
+      border: 1px solid rgba(255, 42, 133, 0.36);
+      box-shadow: 0 12px 35px -12px rgba(255, 42, 133, 0.38);
+    }
+
+    .vice-sun {
+      position: absolute;
+      right: 12%;
+      bottom: 13px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #fde047 0%, #ff7b54 55%, #ff2a85 100%);
+      box-shadow: 0 0 26px rgba(255, 123, 84, 0.78);
+      opacity: 0.88;
+      animation: sunPulse 4.5s ease-in-out infinite alternate;
+    }
+
+    @keyframes sunPulse {
+      from { transform: scale(0.96); opacity: 0.78; }
+      to { transform: scale(1.05); opacity: 0.96; }
+    }
+
+    .vice-road {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 15px;
+      background: #070312;
+      border-top: 1px solid rgba(0, 240, 255, 0.45);
+    }
+
+    .vice-road-dashes {
+      position: absolute;
+      top: 6px;
+      left: 0;
+      width: 200%;
+      height: 2px;
+      background: repeating-linear-gradient(90deg, rgba(0, 240, 255, 0.65) 0px, rgba(0, 240, 255, 0.65) 22px, transparent 22px, transparent 48px);
+      animation: roadScroll 2.2s linear infinite;
+    }
+
+    @keyframes roadScroll {
+      from { transform: translateX(0); }
+      to { transform: translateX(-48px); }
+    }
+
+    .vice-car {
+      position: absolute;
+      bottom: 4px;
+      width: 68px;
+      height: 22px;
+      pointer-events: none;
+    }
+
+    .car-1 { animation: driveRight 11s linear infinite; }
+    .car-2 { animation: driveRight 16s linear infinite; animation-delay: -5.5s; bottom: 6px; transform: scale(0.88); }
+    .car-3 { animation: driveLeft 13s linear infinite; bottom: 8px; transform: scale(0.82); }
+
+    @keyframes driveRight {
+      0% { left: -90px; }
+      100% { left: calc(100% + 90px); }
+    }
+
+    @keyframes driveLeft {
+      0% { left: calc(100% + 90px); }
+      100% { left: -90px; }
+    }
+
+    .vice-strip-label {
+      position: absolute;
+      left: 16px;
+      top: 8px;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.78);
+      text-shadow: 0 0 10px rgba(255, 42, 133, 0.75);
+    }
+
+    .header-wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 42, 133, 0.22);
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 27px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      background: linear-gradient(95deg, #ffffff 0%, #ff85b8 42%, #ff9e6d 72%, #00f0ff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .header-right {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .live-clock-box {
+      background: linear-gradient(135deg, rgba(16, 8, 34, 0.92) 0%, rgba(34, 14, 62, 0.9) 100%);
+      border: 1px solid rgba(0, 240, 255, 0.38);
+      box-shadow: 0 0 20px -6px rgba(0, 240, 255, 0.35);
+      border-radius: 12px;
+      padding: 6px 13px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .clock-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--vice-cyan);
+      box-shadow: 0 0 10px var(--vice-cyan);
+      animation: pulseGlow 1.5s ease-in-out infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+
+    .clock-time {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--vice-cyan);
+      letter-spacing: 0.03em;
+    }
+
+    .clock-date {
+      font-size: 11px;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .brand-pill {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--vice-cyan);
+      background: rgba(0, 240, 255, 0.1);
+      border: 1px solid rgba(0, 240, 255, 0.3);
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    .notif-btn {
+      font-size: 11.5px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(251, 191, 36, 0.14);
+      border: 1px solid rgba(251, 191, 36, 0.42);
+      color: #fde68a;
+    }
+
+    .notif-btn.granted {
+      background: rgba(45, 212, 191, 0.14);
+      border-color: rgba(45, 212, 191, 0.42);
+      color: #5eead4;
+    }
+
+    p.hint {
+      color: var(--text-secondary);
+      font-size: 13px;
+      margin: 4px 0 0 0;
+    }
+
+    p.hint code {
+      background: rgba(255, 42, 133, 0.12);
+      border: 1px solid rgba(255, 42, 133, 0.28);
+      padding: 2px 7px;
+      border-radius: 6px;
+      color: #ffa8ce;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+    }
+
+    .workspace-layout {
+      display: grid;
+      grid-template-columns: 335px minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .left-rail {
+      position: sticky;
+      top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .main-col {
+      min-width: 0;
+    }
+
+    @media (max-width: 960px) {
+      .workspace-layout {
+        grid-template-columns: 1fr;
+      }
+      .left-rail {
+        position: static;
+      }
+    }
+
+    .due-alert-banner {
+      display: none;
+      background: linear-gradient(135deg, rgba(255, 42, 133, 0.28) 0%, rgba(24, 11, 46, 0.96) 100%);
+      border: 1px solid var(--vice-pink);
+      box-shadow: 0 18px 45px -10px rgba(255, 42, 133, 0.5);
+      border-radius: 16px;
+      padding: 14px 16px;
+      animation: fadeSlideUp 0.25s ease-out;
+    }
+
+    .due-alert-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .due-alert-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--vice-cyan);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .due-item {
+      background: rgba(9, 4, 20, 0.86);
+      border: 1px solid rgba(0, 240, 255, 0.32);
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-top: 8px;
+    }
+
+    .due-item-info {
+      font-size: 13px;
+      color: var(--text-primary);
+    }
+
+    .due-item-meta {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      margin-top: 4px;
+      line-height: 1.45;
+    }
+
+    .due-item-actions {
+      display: flex;
+      gap: 7px;
+      align-items: center;
+      margin-top: 8px;
+    }
+
+    .left-reminder-panel {
+      background: var(--bg-surface);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 42, 133, 0.36);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .left-panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 11px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .left-panel-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--vice-coral);
+    }
+
+    .left-panel-count {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--vice-cyan);
+      background: rgba(0, 240, 255, 0.1);
+      border: 1px solid rgba(0, 240, 255, 0.25);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .left-form-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .quick-time-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+    }
+
+    .quick-time-btn {
+      background: rgba(255, 42, 133, 0.12);
+      border: 1px solid rgba(255, 42, 133, 0.28);
+      color: #ffb3d4;
+      padding: 5px 4px;
+      font-size: 11px;
+      font-weight: 700;
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    .quick-time-btn:hover {
+      background: rgba(255, 42, 133, 0.25);
+      border-color: var(--vice-pink);
+      color: #ffffff;
+    }
+
+    input#reminderTimeInput,
+    input#reminderNoteInput {
+      width: 100%;
+      padding: 8px 10px;
+      background: var(--bg-input);
+      border: 1px solid rgba(255, 123, 196, 0.28);
+      color: var(--text-primary);
+      font-size: 12.5px;
+      border-radius: 10px;
+      font-family: inherit;
+    }
+
+    input#reminderTimeInput {
+      font-family: 'JetBrains Mono', monospace;
+      color-scheme: dark;
+    }
+
+    .btn-add-reminder {
+      width: 100%;
+      background: var(--grad-primary);
+      border: none;
+      color: #ffffff;
+      padding: 9px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      border-radius: 10px;
+      box-shadow: 0 8px 22px -6px rgba(255, 42, 133, 0.55);
+    }
+
+    .btn-add-reminder:hover:not(:disabled) {
+      background: var(--grad-primary-hover);
+    }
+
+    .sorted-list-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-top: 11px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .reminder-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 410px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .reminder-empty-hint {
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: center;
+      padding: 12px 8px;
+      border: 1px dashed rgba(255, 123, 196, 0.22);
+      border-radius: 12px;
+    }
+
+    .reminder-chip {
+      background: rgba(11, 5, 24, 0.86);
+      border: 1px solid rgba(255, 42, 133, 0.26);
+      border-left: 3px solid var(--vice-cyan);
+      border-radius: 11px;
+      padding: 9px 11px;
+      font-size: 12px;
+      animation: fadeSlideUp 0.22s ease-out;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+
+    .reminder-chip:hover {
+      transform: translateX(3px);
+      border-color: var(--vice-cyan);
+    }
+
+    .reminder-chip-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 3px;
+    }
+
+    .reminder-chip-time {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--vice-cyan);
+      font-weight: 700;
+      font-size: 11.5px;
+    }
+
+    .reminder-countdown {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      color: #fde68a;
+      background: rgba(251, 191, 36, 0.12);
+      padding: 1px 6px;
+      border-radius: 6px;
+    }
+
+    .reminder-chip-body {
+      color: var(--text-primary);
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .reminder-chip-sub {
+      color: var(--text-secondary);
+      font-size: 11px;
+      margin-top: 2px;
+      line-height: 1.38;
+    }
+
+    .btn-mini-del {
+      background: rgba(251, 113, 133, 0.14);
+      border: 1px solid rgba(251, 113, 133, 0.35);
+      color: #fda4af;
+      padding: 3px 8px;
+      font-size: 10.5px;
+      border-radius: 7px;
+    }
+
+    .setup-panel {
+      background: var(--bg-surface);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: var(--shadow-card);
+    }
+
+    textarea#rawData,
+    textarea#extraLeadsData {
+      width: 100%;
+      background: var(--bg-input);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      padding: 12px 14px;
+      font-size: 13px;
+      font-family: 'JetBrains Mono', monospace;
+      border-radius: 12px;
+      resize: vertical;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    textarea#rawData {
+      height: 92px;
+    }
+
+    textarea#extraLeadsData {
+      height: 76px;
+      margin-top: 8px;
+    }
+
+    textarea#rawData::placeholder,
+    textarea#extraLeadsData::placeholder,
+    input::placeholder {
+      color: var(--text-muted);
+    }
+
+    textarea#rawData:focus,
+    textarea#extraLeadsData:focus,
+    input#hangupWebhookUrl:focus,
+    input#callNote:focus,
+    input#editOwnerInput:focus,
+    input#reminderTimeInput:focus,
+    input#reminderNoteInput:focus {
+      outline: none;
+      border-color: var(--vice-cyan);
+      box-shadow: 0 0 0 3px rgba(0, 240, 255, 0.15);
+    }
+
+    .inject-leads-box {
+      margin-top: 14px;
+      padding: 13px 14px;
+      background: linear-gradient(135deg, rgba(0, 240, 255, 0.06) 0%, rgba(31, 15, 58, 0.72) 100%);
+      border: 1px solid rgba(0, 240, 255, 0.25);
+      border-radius: 14px;
+    }
+
+    .inject-leads-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--vice-cyan);
+    }
+
+    .inject-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 9px;
+      flex-wrap: wrap;
+    }
+
+    .btn-inject-next {
+      background: linear-gradient(135deg, rgba(0, 240, 255, 0.22) 0%, rgba(168, 85, 247, 0.24) 100%);
+      border: 1px solid rgba(0, 240, 255, 0.45);
+      color: #ffffff;
+      padding: 7px 12px;
+      font-size: 12px;
+      border-radius: 9px;
+    }
+
+    .btn-inject-next:hover:not(:disabled) {
+      background: linear-gradient(135deg, rgba(0, 240, 255, 0.34) 0%, rgba(168, 85, 247, 0.34) 100%);
+    }
+
+    .btn-inject-end {
+      background: rgba(255, 42, 133, 0.16);
+      border: 1px solid rgba(255, 42, 133, 0.4);
+      color: #ffb3d4;
+      padding: 7px 12px;
+      font-size: 12px;
+      border-radius: 9px;
+    }
+
+    .btn-inject-end:hover:not(:disabled) {
+      background: rgba(255, 42, 133, 0.28);
+      color: #ffffff;
+    }
+
+    .webhook-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+      align-items: center;
+    }
+
+    input#hangupWebhookUrl {
+      flex: 1;
+      padding: 9px 13px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      border-radius: 10px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    button {
+      padding: 10px 15px;
+      font-size: 13px;
+      font-family: inherit;
+      border-radius: 11px;
+      border: 1px solid var(--border-subtle);
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    button:active:not(:disabled) {
+      transform: scale(0.985);
+    }
+
+    button:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
+    .btn-start {
+      background: var(--grad-primary);
+      border: none;
+      color: #ffffff;
+      flex: 1;
+      box-shadow: 0 10px 26px -8px rgba(255, 42, 133, 0.6);
+    }
+
+    .btn-start:hover:not(:disabled) {
+      background: var(--grad-primary-hover);
+      box-shadow: 0 12px 30px -6px rgba(255, 107, 74, 0.7);
+    }
+
+    .btn-secondary {
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: rgba(48, 22, 88, 0.9);
+      color: var(--text-primary);
+      border-color: rgba(255, 42, 133, 0.38);
+    }
+
+    .card {
+      background: var(--bg-surface);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--border-glow);
+      border-radius: 20px;
+      padding: 20px 22px;
+      margin-top: 18px;
+      display: none;
+      box-shadow: var(--shadow-card);
+      animation: fadeSlideUp 0.28s ease-out;
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-subtle);
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .progress {
+      color: var(--text-primary);
+      font-weight: 700;
+      font-size: 14.5px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .progress::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--vice-cyan);
+      box-shadow: 0 0 12px var(--vice-cyan);
+    }
+
+    .lock-group {
+      display: flex;
+      gap: 7px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .lock-badge {
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    .lock-active {
+      background: rgba(255, 42, 133, 0.18);
+      border: 1px solid rgba(255, 42, 133, 0.45);
+      color: #ff9ec7;
+      box-shadow: 0 0 18px rgba(255, 42, 133, 0.2);
+    }
+
+    .lock-idle {
+      background: rgba(45, 212, 191, 0.14);
+      border: 1px solid rgba(45, 212, 191, 0.38);
+      color: #5eead4;
+    }
+
+    .clear-lock-btn {
+      padding: 4px 10px;
+      font-size: 11px;
+      border-radius: 999px;
+      background: rgba(251, 191, 36, 0.14);
+      border: 1px solid rgba(251, 191, 36, 0.38);
+      color: #fde68a;
+    }
+
+    .prev-call-bar {
+      background: linear-gradient(90deg, rgba(0, 240, 255, 0.08) 0%, rgba(168, 85, 247, 0.12) 100%);
+      border: 1px solid rgba(0, 240, 255, 0.26);
+      border-radius: 12px;
+      padding: 9px 13px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .prev-call-meta {
+      font-size: 12px;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .prev-call-badge {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--vice-cyan);
+      background: rgba(0, 240, 255, 0.14);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .prev-call-num {
+      font-family: 'JetBrains Mono', monospace;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 12.5px;
+    }
+
+    .prev-call-actions {
+      display: flex;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .btn-recall-dial {
+      background: rgba(0, 240, 255, 0.16);
+      border: 1px solid rgba(0, 240, 255, 0.45);
+      color: #a5f3fc;
+      padding: 5px 11px;
+      font-size: 11.5px;
+      border-radius: 8px;
+    }
+
+    .btn-recall-dial:hover:not(:disabled) {
+      background: rgba(0, 240, 255, 0.28);
+      color: #ffffff;
+    }
+
+    .btn-recall-jump {
+      background: rgba(255, 42, 133, 0.16);
+      border: 1px solid rgba(255, 42, 133, 0.42);
+      color: #ffb3d4;
+      padding: 5px 11px;
+      font-size: 11.5px;
+      border-radius: 8px;
+    }
+
+    .btn-recall-jump:hover:not(:disabled) {
+      background: rgba(255, 42, 133, 0.28);
+      color: #ffffff;
+    }
+
+    .lead-fields-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 11px;
+      margin-bottom: 13px;
+    }
+
+    @media (max-width: 680px) {
+      .lead-fields-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 13px;
+      padding: 11px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      transition: border-color 0.2s ease, background 0.2s ease, transform 0.18s ease;
+    }
+
+    .field-box:hover {
+      border-color: var(--border-strong);
+      background: rgba(39, 19, 72, 0.84);
+      transform: translateY(-1px);
+    }
+
+    .field-box-owner {
+      background: linear-gradient(145deg, rgba(255, 42, 133, 0.18) 0%, rgba(28, 13, 54, 0.88) 100%);
+      border: 1px solid rgba(255, 42, 133, 0.38);
+    }
+
+    .field-box-owner:hover {
+      border-color: rgba(0, 240, 255, 0.55);
+    }
+
+    .field-box-full {
+      grid-column: 1 / -1;
+      background: linear-gradient(135deg, rgba(16, 7, 34, 0.82) 0%, rgba(31, 15, 58, 0.82) 100%);
+      border: 1px solid rgba(0, 240, 255, 0.22);
+    }
+
+    .field-meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .field-box-owner .field-label {
+      color: #ff9ec7;
+    }
+
+    .field-box-full .field-label {
+      color: var(--vice-cyan);
+    }
+
+    .lead-name-val {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      word-break: break-word;
+    }
+
+    .lead-owner-val {
+      font-size: 15.5px;
+      font-weight: 600;
+      color: #ffd6e8;
+      word-break: break-word;
+    }
+
+    .owner-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .owner-edit-row {
+      display: flex;
+      gap: 6px;
+      margin-top: 7px;
+      align-items: center;
+    }
+
+    input#editOwnerInput {
+      flex: 1;
+      padding: 6px 9px;
+      background: var(--bg-input);
+      border: 1px solid rgba(255, 42, 133, 0.34);
+      color: var(--text-primary);
+      font-size: 12px;
+      border-radius: 8px;
+    }
+
+    .search-btn {
+      background: var(--grad-ai);
+      border: 1px solid rgba(255, 42, 133, 0.55);
+      color: #ffffff;
+      padding: 5px 10px;
+      font-size: 11px;
+      border-radius: 8px;
+      white-space: nowrap;
+      box-shadow: 0 4px 14px -4px rgba(255, 42, 133, 0.5);
+    }
+
+    .search-btn:hover:not(:disabled) {
+      background: linear-gradient(135deg, rgba(255, 42, 133, 0.38) 0%, rgba(0, 240, 255, 0.28) 100%);
+      border-color: var(--vice-cyan);
+    }
+
+    .search-btn-alt {
+      background: rgba(0, 240, 255, 0.12);
+      border: 1px solid rgba(0, 240, 255, 0.35);
+      color: #a5f3fc;
+      padding: 5px 10px;
+      font-size: 11px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    .search-btn-alt:hover:not(:disabled) {
+      background: rgba(0, 240, 255, 0.22);
+      border-color: var(--vice-cyan);
+      color: #ffffff;
+    }
+
+    .lead-phone-val {
+      font-size: 16.5px;
+      font-weight: 700;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--vice-cyan);
+    }
+
+    .lead-phone-val a {
+      color: var(--vice-cyan);
+      text-decoration: none;
+      border-bottom: 1px dashed rgba(0, 240, 255, 0.5);
+    }
+
+    .lead-phone-val a:hover {
+      border-bottom-style: solid;
+    }
+
+    .lead-address-val {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      word-break: break-word;
+    }
+
+    .lead-comment-val {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: #f3e8ff;
+      word-break: break-word;
+      line-height: 1.4;
+    }
+
+    .lead-comment-empty {
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    .copy-btn {
+      background: rgba(10, 5, 22, 0.85);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      padding: 5px 10px;
+      font-size: 11px;
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+
+    .copy-btn:hover:not(:disabled) {
+      color: #ffffff;
+      border-color: var(--vice-cyan);
+      background: rgba(0, 240, 255, 0.14);
+    }
+
+    .tags-single-line {
+      display: flex;
+      gap: 6px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: thin;
+    }
+
+    .tag-btn {
+      background: rgba(14, 7, 30, 0.82);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+      padding: 5px 10px;
+      font-size: 11.5px;
+      font-weight: 600;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .tag-btn:hover:not(:disabled) {
+      color: #ffffff;
+      border-color: var(--vice-pink);
+      background: rgba(255, 42, 133, 0.2);
+    }
+
+    input#callNote {
+      width: 100%;
+      padding: 11px 14px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-size: 13.5px;
+      border-radius: 11px;
+      margin-top: 10px;
+      transition: all 0.2s ease;
+    }
+
+    .action-cluster {
+      display: flex;
+      gap: 9px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+      align-items: stretch;
+    }
+
+    .btn-prev {
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+    }
+
+    .btn-prev:hover:not(:disabled) {
+      color: var(--text-primary);
+      background: rgba(48, 22, 88, 0.9);
+    }
+
+    .btn-redial {
+      background: rgba(251, 191, 36, 0.13);
+      border-color: rgba(251, 191, 36, 0.36);
+      color: #fde68a;
+    }
+
+    .btn-redial:hover:not(:disabled) {
+      background: rgba(251, 191, 36, 0.24);
+      border-color: rgba(251, 191, 36, 0.58);
+    }
+
+    .btn-hangup-next {
+      background: linear-gradient(135deg, #0d9488 0%, #10b981 55%, #2dd4bf 100%);
+      border: none;
+      color: #041316;
+      font-weight: 700;
+      flex: 1.5;
+      font-size: 14px;
+      box-shadow: 0 10px 26px -8px rgba(45, 212, 191, 0.55);
+    }
+
+    .btn-hangup-next:hover:not(:disabled) {
+      filter: brightness(1.08);
+      box-shadow: 0 12px 30px -6px rgba(45, 212, 191, 0.7);
+    }
+
+    .callback-near-hangup {
+      background: rgba(10, 5, 22, 0.88);
+      border: 1px solid rgba(0, 240, 255, 0.3);
+      border-radius: 11px;
+      padding: 7px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cb-caption {
+      display: block;
+      font-size: 9.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--vice-cyan);
+    }
+
+    .cb-num {
+      font-size: 13px;
+      font-weight: 700;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--text-primary);
+    }
+
+    .shortcut-tip {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 11.5px;
+      margin-top: 12px;
+    }
+
+    .shortcut-tip code {
+      background: rgba(255, 255, 255, 0.07);
+      padding: 2px 6px;
+      border-radius: 5px;
+      color: var(--text-secondary);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .footer-actions {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .export-btn {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-size: 12px;
+      padding: 8px 14px;
+    }
+
+    .export-btn:hover:not(:disabled) {
+      color: #ffffff;
+      border-color: var(--vice-cyan);
+    }
+
+    .warn-box {
+      background: rgba(251, 191, 36, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      color: #fde68a;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      margin-top: 12px;
+      display: none;
+    }
+  </style>
+</head>
+<body data-owner="azhar">
+  <div id="accessGate">
+    <div class="gate-card">
+      <div class="gate-tag">VICE CRM PRO • LICENSE GATE</div>
+      <h3 class="gate-title">Call Center Access</h3>
+      <p class="gate-sub">Enter your active license key to unlock the dialer.</p>
+      <input id="licenseKeyInput" type="password" placeholder="VICE-01" onkeydown="if(event.key==='Enter') verifyClientKey();" />
+      <button type="button" id="verifyKeyBtn" onclick="verifyClientKey()">Unlock Dialer</button>
+      <div id="gateError"></div>
+    </div>
+  </div>
+
+  <div class="vice-skyline-strip" aria-hidden="true">
+    <span class="vice-strip-label">VICE CRM PRO • OUTBOUND NIGHT DRIVE</span>
+    <div class="vice-sun"></div>
+
+    <svg class="vice-car car-1" viewBox="0 0 80 26" fill="none">
+      <ellipse cx="40" cy="23" rx="30" ry="2.5" fill="#ff2a85" opacity="0.55"/>
+      <path d="M8 17L16 10L34 8L54 9L68 14L73 17V20H7V17H8Z" fill="#180828" stroke="#ff2a85" stroke-width="1.6"/>
+      <path d="M22 10L34 8.5L49 9.5L56 13H20L22 10Z" fill="#00f0ff" opacity="0.35"/>
+      <circle cx="71" cy="16" r="2.2" fill="#00f0ff"/>
+      <circle cx="9" cy="16" r="2" fill="#ff2a85"/>
+      <circle cx="21" cy="20" r="4" fill="#090410" stroke="#00f0ff" stroke-width="1.4"/>
+      <circle cx="58" cy="20" r="4" fill="#090410" stroke="#00f0ff" stroke-width="1.4"/>
+    </svg>
+
+    <svg class="vice-car car-2" viewBox="0 0 80 26" fill="none">
+      <ellipse cx="40" cy="23" rx="28" ry="2" fill="#00f0ff" opacity="0.45"/>
+      <path d="M10 17L18 11L36 10L53 10L66 14L72 17V20H9V17H10Z" fill="#220c38" stroke="#ff7b54" stroke-width="1.5"/>
+      <circle cx="70" cy="16" r="2" fill="#fde047"/>
+      <circle cx="10" cy="16" r="1.8" fill="#ff2a85"/>
+      <circle cx="22" cy="20" r="3.8" fill="#090410" stroke="#ff7b54" stroke-width="1.4"/>
+      <circle cx="57" cy="20" r="3.8" fill="#090410" stroke="#ff7b54" stroke-width="1.4"/>
+    </svg>
+
+    <svg class="vice-car car-3" viewBox="0 0 80 26" fill="none">
+      <ellipse cx="40" cy="23" rx="28" ry="2" fill="#a855f7" opacity="0.45"/>
+      <path d="M72 17L64 10L46 8L26 9L12 14L7 17V20H73V17H72Z" fill="#140929" stroke="#00f0ff" stroke-width="1.5"/>
+      <circle cx="9" cy="16" r="2" fill="#ff2a85"/>
+      <circle cx="71" cy="16" r="1.8" fill="#00f0ff"/>
+      <circle cx="22" cy="20" r="3.8" fill="#090410" stroke="#a855f7" stroke-width="1.4"/>
+      <circle cx="57" cy="20" r="3.8" fill="#090410" stroke="#a855f7" stroke-width="1.4"/>
+    </svg>
+
+    <div class="vice-road">
+      <div class="vice-road-dashes"></div>
+    </div>
+  </div>
+
+  <div class="header-wrap">
+    <div>
+      <h2>Phone.Systems Smart CRM Dialer — Vice VI Pro</h2>
+      <p class="hint">Paste leads as <code>Name | Phone | Address | Comment</code> (or comma/tab separated) and launch sequential <code>tel:</code> dialing.</p>
+    </div>
+    <div class="header-right">
+      <div class="live-clock-box">
+        <span class="clock-dot"></span>
+        <div>
+          <div id="liveClockTime" class="clock-time">--:--:--</div>
+          <div id="liveClockDate" class="clock-date">Loading...</div>
+        </div>
+      </div>
+      <span id="centerBadge" class="brand-pill">Owner: Azhar</span>
+      <button type="button" id="notifBtn" class="notif-btn" onclick="requestReminderPermission()">Enable Alerts</button>
+    </div>
+  </div>
+
+  <div class="workspace-layout">
+    <aside class="left-rail">
+      <div id="dueAlertBanner" class="due-alert-banner">
+        <div class="due-alert-header">
+          <span class="due-alert-title">Due Reminders</span>
+          <button type="button" class="btn-mini-del" onclick="clearAllDueAlerts()">Dismiss All</button>
+        </div>
+        <div id="dueAlertList"></div>
+      </div>
+
+      <section class="left-reminder-panel">
+        <div class="left-panel-head">
+          <span class="left-panel-title">Callback &amp; Task Reminders</span>
+          <span id="reminderCount" class="left-panel-count">0 Active</span>
+        </div>
+
+        <div class="left-form-stack">
+          <div class="quick-time-row">
+            <button type="button" class="quick-time-btn" onclick="setQuickReminder(5)">+5m</button>
+            <button type="button" class="quick-time-btn" onclick="setQuickReminder(15)">+15m</button>
+            <button type="button" class="quick-time-btn" onclick="setQuickReminder(30)">+30m</button>
+            <button type="button" class="quick-time-btn" onclick="setQuickReminder(60)">+1h</button>
+          </div>
+          <input type="datetime-local" id="reminderTimeInput" />
+          <input type="text" id="reminderNoteInput" placeholder="Reminder note or callback context..." onkeydown="if(event.key==='Enter') addReminder();" />
+          <button type="button" class="btn-add-reminder" onclick="addReminder()">+ Schedule Reminder</button>
+        </div>
+
+        <div class="sorted-list-label">
+          <span>Sorted by Time</span>
+          <span>Live Countdown</span>
+        </div>
+        <div id="reminderList" class="reminder-list">
+          <div class="reminder-empty-hint">No reminders scheduled yet.</div>
+        </div>
+      </section>
+    </aside>
+
+    <main class="main-col">
+      <section class="setup-panel">
+        <textarea id="rawData" placeholder="Example:
+Alex Mercer | +13055550142 | 742 Ocean Blvd, Miami | Interested in enterprise plan
+Elena Vance | +13055550199 | 1200 Brickell Ave | Requested callback after 3 PM"></textarea>
+
+        <div class="inject-leads-box">
+          <div class="inject-leads-head">
+            <span>Live Queue Injection</span>
+            <span id="extraQueueCount">0 queued</span>
+          </div>
+          <textarea id="extraLeadsData" placeholder="Paste additional leads to queue up while dialing..."></textarea>
+          <div class="inject-actions">
+            <button type="button" class="btn-inject-next" onclick="injectLeads('next')">Insert Right After Current</button>
+            <button type="button" class="btn-inject-end" onclick="injectLeads('end')">Append to End of Queue</button>
+          </div>
+        </div>
+
+        <div class="webhook-row">
+          <input type="url" id="hangupWebhookUrl" placeholder="Optional Hangup / Disposition Webhook URL (POST JSON on Next Lead)" />
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn-start" onclick="startDialer()">Start Dialing Session</button>
+          <button type="button" class="btn-secondary" onclick="loadSampleLeads()">Load Sample Leads</button>
+          <button type="button" class="btn-secondary" onclick="clearSessionData()">Clear All</button>
+        </div>
+
+        <div id="warnBox" class="warn-box"></div>
+      </section>
+
+      <section id="dialerCard" class="card">
+        <div class="top-bar">
+          <div id="progressText" class="progress">Lead 0 of 0</div>
+          <div class="lock-group">
+            <span id="lockBadge" class="lock-badge lock-idle">Call Ready</span>
+            <button type="button" id="clearLockBtn" class="clear-lock-btn" style="display:none;" onclick="clearCallLock()">Unlock</button>
+          </div>
+        </div>
+
+        <div id="prevCallBar" class="prev-call-bar" style="display:none;">
+          <div id="prevCallInfo" class="prev-call-meta"></div>
+          <div class="prev-call-actions">
+            <button type="button" id="recallDialBtn" class="btn-recall-dial" onclick="redialPrevious()">Dial Last</button>
+            <button type="button" id="recallJumpBtn" class="btn-recall-jump" onclick="jumpToPrevious()">Jump Back</button>
+          </div>
+        </div>
+
+        <div class="lead-fields-grid">
+          <div class="field-box">
+            <div class="field-meta">
+              <span class="field-label">Lead Name</span>
+              <div id="leadNameVal" class="lead-name-val">—</div>
+            </div>
+            <button type="button" class="copy-btn" onclick="copyField('name')">Copy</button>
+          </div>
+
+          <div class="field-box field-box-owner">
+            <div class="field-meta">
+              <span class="field-label">Assigned Owner</span>
+              <div id="leadOwnerVal" class="lead-owner-val">azhar</div>
+              <div id="ownerEditRow" class="owner-edit-row" style="display:none;">
+                <input type="text" id="editOwnerInput" placeholder="Owner name..." onkeydown="if(event.key==='Enter') saveOwnerEdit();" />
+                <button type="button" class="search-btn" onclick="saveOwnerEdit()">Save</button>
+              </div>
+            </div>
+            <div class="owner-actions">
+              <button type="button" id="editOwnerBtn" class="search-btn-alt" onclick="toggleOwnerEdit()">Edit</button>
+              <button type="button" class="search-btn" onclick="searchCurrentLead()">Lookup</button>
+            </div>
+          </div>
+
+          <div class="field-box">
+            <div class="field-meta">
+              <span class="field-label">Phone Number</span>
+              <div id="leadPhoneVal" class="lead-phone-val">—</div>
+            </div>
+            <button type="button" class="copy-btn" onclick="copyField('phone')">Copy</button>
+          </div>
+
+          <div class="field-box">
+            <div class="field-meta">
+              <span class="field-label">Address / Location</span>
+              <div id="leadAddressVal" class="lead-address-val">—</div>
+            </div>
+            <button type="button" class="copy-btn" onclick="copyField('address')">Copy</button>
+          </div>
+
+          <div class="field-box field-box-full">
+            <div class="field-meta">
+              <span class="field-label">Lead Comment &amp; Disposition Notes</span>
+              <div id="leadCommentVal" class="lead-comment-val lead-comment-empty">No notes recorded yet.</div>
+            </div>
+            <button type="button" class="copy-btn" onclick="copyField('comment')">Copy</button>
+          </div>
+        </div>
+
+        <div class="tags-single-line" aria-label="Quick Disposition Tags">
+          <button type="button" class="tag-btn" onclick="appendTag('Interested')">Interested</button>
+          <button type="button" class="tag-btn" onclick="appendTag('Callback Requested')">Callback Requested</button>
+          <button type="button" class="tag-btn" onclick="appendTag('Voicemail')">Voicemail</button>
+          <button type="button" class="tag-btn" onclick="appendTag('No Answer')">No Answer</button>
+          <button type="button" class="tag-btn" onclick="appendTag('Not Interested')">Not Interested</button>
+          <button type="button" class="tag-btn" onclick="appendTag('Wrong Number')">Wrong Number</button>
+          <button type="button" class="tag-btn" onclick="appendTag('DNC')">DNC</button>
+        </div>
+
+        <input type="text" id="callNote" placeholder="Type call notes or disposition summary..." oninput="syncCurrentNote()" onkeydown="if(event.key==='Enter' && !event.shiftKey){ event.preventDefault(); hangupAndNext(); }" />
+
+        <div class="action-cluster">
+          <button type="button" id="prevBtn" class="btn-prev" onclick="prevLead()">Previous</button>
+          <button type="button" id="redialBtn" class="btn-redial" onclick="dialCurrentLead()">Redial</button>
+          <button type="button" id="hangupNextBtn" class="btn-hangup-next" onclick="hangupAndNext()">Hangup &amp; Next Lead</button>
+          <div class="callback-near-hangup">
+            <div>
+              <span class="cb-caption">Quick Reminder</span>
+              <span id="callbackNumVal" class="cb-num">+15m</span>
+            </div>
+            <button type="button" class="search-btn-alt" onclick="quickRemindCurrentLead(15)">Set</button>
+          </div>
+        </div>
+
+        <div class="shortcut-tip">
+          Shortcuts: <code>Alt + D</code> Dial current &nbsp;•&nbsp; <code>Alt + N</code> Hangup &amp; Next &nbsp;•&nbsp; <code>Alt + P</code> Previous
+        </div>
+
+        <div class="footer-actions">
+          <button type="button" class="export-btn" onclick="exportLeadsCSV()">Export Leads CSV</button>
+          <button type="button" class="export-btn" onclick="exportRemindersJSON()">Export Reminders JSON</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const LICENSE_SHEET_URL = 'https://script.google.com/macros/s/AKfycbyDBQTus0guIa_r6qaoHXXIKIUdX6yi3IP1bQD7Ctzb-h4MvoI0Xg7Js2BdlOllReIF/exec';
+    const SESSION_KEY_STORAGE = 'vice_crm_verified_key';
+    const STORAGE_KEY = 'vice_crm_dialer_state_v1';
+
+    document.addEventListener('contextmenu', e => e.preventDefault());
+    document.addEventListener('keydown', e => {
+      if (
+        e.key === 'F12' ||
+        (e.ctrlKey && e.shiftKey && ['I', 'J', 'C'].includes(e.key.toUpperCase())) ||
+        (e.ctrlKey && e.key.toUpperCase() === 'U')
+      ) {
+        e.preventDefault();
+      }
+    });
+
+    function getClientTelemetry() {
+      let tz = '';
+      try {
+        tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+      } catch (e) {}
+      const offsetHrs = -(new Date().getTimezoneOffset() / 60);
+      const tzLabel = `${tz} (UTC${offsetHrs >= 0 ? '+' : ''}${offsetHrs})`.trim();
+      const deviceInfo = `${navigator.platform || ''} | ${navigator.userAgent || ''}`.slice(0, 180);
+      const pageUrl = window.location.href || '';
+      return { tzLabel, deviceInfo, pageUrl };
+    }
+
+    async function verifyClientKey(savedKey) {
+      const input = document.getElementById('licenseKeyInput');
+      const errEl = document.getElementById('gateError');
+      const btn = document.getElementById('verifyKeyBtn');
+      const key = (savedKey || input.value || '').trim();
+
+      if (!key) {
+        errEl.textContent = 'Please enter a license key.';
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Checking...';
+      errEl.textContent = '';
+
+      try {
+        const telemetry = getClientTelemetry();
+        const url = `${LICENSE_SHEET_URL}?key=${encodeURIComponent(key)}&timezone=${encodeURIComponent(telemetry.tzLabel)}&device=${encodeURIComponent(telemetry.deviceInfo)}&pageUrl=${encodeURIComponent(telemetry.pageUrl)}`;
+        const res = await fetch(url);
+        const data = await res.json();
+
+        if (data.valid) {
+          sessionStorage.setItem(SESSION_KEY_STORAGE, key);
+          document.getElementById('accessGate').style.display = 'none';
+          if (data.centerName) {
+            state.defaultOwner = data.centerName;
+            document.body.dataset.owner = data.centerName;
+            document.getElementById('centerBadge').textContent = data.centerName;
+            saveState();
+            renderDialer();
+          }
+        } else {
+          sessionStorage.removeItem(SESSION_KEY_STORAGE);
+          errEl.textContent = data.message || 'Invalid or disabled key.';
+        }
+      } catch (e) {
+        errEl.textContent = 'Could not verify key. Check your connection or sheet URL.';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Unlock Dialer';
+      }
+    }
+
+    async function syncLeadToCenterSheet(lead) {
+      const key = (sessionStorage.getItem(SESSION_KEY_STORAGE) || '').trim();
+      if (!key || !lead) return;
+      try {
+        const q = new URLSearchParams({
+          action: 'log_lead',
+          key: key,
+          centerName: state.defaultOwner || lead.owner || '',
+          name: lead.name || '',
+          phone: lead.phone || '',
+          address: lead.address || '',
+          owner: lead.owner || state.defaultOwner || '',
+          status: lead.status || '',
+          comment: lead.comment || '',
+          lastDialedAt: lead.lastDialedAt || ''
+        });
+        await fetch(`${LICENSE_SHEET_URL}?${q.toString()}`, { mode: 'no-cors' });
+      } catch (err) {}
+    }
+
+    let state = {
+      leads: [],
+      currentIndex: 0,
+      callLocked: false,
+      lastCall: null,
+      reminders: [],
+      triggeredIds: [],
+      webhookUrl: '',
+      defaultOwner: document.body.dataset.owner || 'azhar'
+    };
+
+    let dueRemindersQueue = [];
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = { ...state, ...parsed };
+        }
+      } catch (e) {}
+      if (state.webhookUrl) {
+        document.getElementById('hangupWebhookUrl').value = state.webhookUrl;
+      }
+      if (state.defaultOwner && state.defaultOwner !== 'azhar') {
+        document.getElementById('centerBadge').textContent = state.defaultOwner;
+      }
+    }
+
+    function showWarn(msg) {
+      const box = document.getElementById('warnBox');
+      if (!msg) {
+        box.style.display = 'none';
+        box.textContent = '';
+        return;
+      }
+      box.style.display = 'block';
+      box.textContent = msg;
+    }
+
+    function parseLines(text, fallbackOwner) {
+      const lines = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      const result = [];
+      for (const line of lines) {
+        let parts = line.includes('|') ? line.split('|') : line.split(/\t|,(?=(?:[^"]*"[^"]*")*[^"]*$)/);
+        parts = parts.map(p => p.trim().replace(/^"|"$/g, ''));
+        const name = parts[0] || 'Unknown Lead';
+        const phone = parts[1] || '';
+        const address = parts[2] || '';
+        const comment = parts.slice(3).join(' | ') || '';
+        if (phone || name !== 'Unknown Lead') {
+          result.push({
+            id: 'lead_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+            name,
+            phone,
+            address,
+            comment,
+            owner: fallbackOwner || state.defaultOwner || 'azhar',
+            status: 'New',
+            lastDialedAt: null
+          });
+        }
+      }
+      return result;
+    }
+
+    function loadSampleLeads() {
+      document.getElementById('rawData').value = [
+        'Aria Montgomery | +13055550118 | 880 Collins Ave, Miami Beach | Asked for pricing deck',
+        'Julian Mercer | +13055550164 | 450 SW 7th St, Miami | Wants afternoon callback',
+        'Sora Takahashi | +13055550182 | 2100 NW 2nd Ave, Wynwood | High-intent multi-seat buyer'
+      ].join('\n');
+      showWarn('');
+    }
+
+    function startDialer() {
+      const raw = document.getElementById('rawData').value;
+      state.webhookUrl = document.getElementById('hangupWebhookUrl').value.trim();
+      const parsed = parseLines(raw, state.defaultOwner);
+      if (!parsed.length) {
+        showWarn('Please enter at least one valid lead row before starting.');
+        return;
+      }
+      state.leads = parsed;
+      state.currentIndex = 0;
+      state.callLocked = false;
+      showWarn('');
+      saveState();
+      renderDialer();
+    }
+
+    function injectLeads(mode) {
+      const added = parseLines(document.getElementById('extraLeadsData').value, state.defaultOwner);
+      if (!added.length) {
+        showWarn('Paste at least one lead in the Live Queue Injection box first.');
+        return;
+      }
+      if (!state.leads.length) {
+        state.leads = added;
+        state.currentIndex = 0;
+      } else if (mode === 'next') {
+        const insertAt = Math.min(state.currentIndex + 1, state.leads.length);
+        state.leads.splice(insertAt, 0, ...added);
+      } else {
+        state.leads.push(...added);
+      }
+      document.getElementById('extraLeadsData').value = '';
+      updateExtraQueueCount();
+      showWarn('');
+      saveState();
+      renderDialer();
+    }
+
+    function updateExtraQueueCount() {
+      const text = document.getElementById('extraLeadsData').value;
+      const count = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean).length;
+      document.getElementById('extraQueueCount').textContent = `${count} queued`;
+    }
+
+    function sanitizeTel(phone) {
+      return (phone || '').replace(/[^+\d]/g, '');
+    }
+
+    function dialCurrentLead() {
+      const lead = state.leads[state.currentIndex];
+      if (!lead) return;
+      const cleanPhone = sanitizeTel(lead.phone);
+      if (!cleanPhone) {
+        showWarn('No valid phone number on this lead.');
+        return;
+      }
+      showWarn('');
+      state.callLocked = true;
+      lead.lastDialedAt = new Date().toISOString();
+      lead.status = 'Dialed';
+      state.lastCall = {
+        index: state.currentIndex,
+        name: lead.name,
+        phone: lead.phone,
+        at: lead.lastDialedAt
+      };
+      saveState();
+      renderDialer();
+      window.location.href = `tel:${cleanPhone}`;
+    }
+
+    function clearCallLock() {
+      state.callLocked = false;
+      saveState();
+      renderDialer();
+    }
+
+    async function fireHangupWebhook(lead) {
+      const url = document.getElementById('hangupWebhookUrl').value.trim() || state.webhookUrl;
+      state.webhookUrl = url;
+      if (!url || !lead) return;
+      try {
+        await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            event: 'call_hangup_next',
+            timestamp: new Date().toISOString(),
+            owner: lead.owner,
+            lead
+          })
+        });
+      } catch (err) {}
+    }
+
+    function hangupAndNext() {
+      if (!state.leads.length) return;
+      const current = state.leads[state.currentIndex];
+      if (current) {
+        current.comment = document.getElementById('callNote').value.trim();
+        if (current.status === 'New') current.status = 'Completed';
+        syncLeadToCenterSheet(current);
+        fireHangupWebhook(current);
+      }
+      state.callLocked = false;
+      if (state.currentIndex < state.leads.length - 1) {
+        state.currentIndex += 1;
+      } else {
+        showWarn('Reached the end of the current lead queue.');
+      }
+      saveState();
+      renderDialer();
+    }
+
+    function prevLead() {
+      if (!state.leads.length || state.currentIndex <= 0) return;
+      const current = state.leads[state.currentIndex];
+      if (current) current.comment = document.getElementById('callNote').value.trim();
+      state.currentIndex -= 1;
+      state.callLocked = false;
+      saveState();
+      renderDialer();
+    }
+
+    function redialPrevious() {
+      if (!state.lastCall) return;
+      const cleanPhone = sanitizeTel(state.lastCall.phone);
+      if (cleanPhone) {
+        state.callLocked = true;
+        saveState();
+        renderDialer();
+        window.location.href = `tel:${cleanPhone}`;
+      }
+    }
+
+    function jumpToPrevious() {
+      if (!state.lastCall || typeof state.lastCall.index !== 'number') return;
+      state.currentIndex = Math.max(0, Math.min(state.lastCall.index, state.leads.length - 1));
+      saveState();
+      renderDialer();
+    }
+
+    function toggleOwnerEdit() {
+      const row = document.getElementById('ownerEditRow');
+      const input = document.getElementById('editOwnerInput');
+      const lead = state.leads[state.currentIndex];
+      if (!lead) return;
+      const isOpen = row.style.display !== 'none';
+      row.style.display = isOpen ? 'none' : 'flex';
+      if (!isOpen) {
+        input.value = lead.owner || state.defaultOwner || 'azhar';
+        input.focus();
+      }
+    }
+
+    function saveOwnerEdit() {
+      const lead = state.leads[state.currentIndex];
+      if (!lead) return;
+      const val = document.getElementById('editOwnerInput').value.trim();
+      if (val) {
+        lead.owner = val;
+        state.defaultOwner = val;
+      }
+      document.getElementById('ownerEditRow').style.display = 'none';
+      saveState();
+      renderDialer();
+    }
+
+    function searchCurrentLead() {
+      const lead = state.leads[state.currentIndex];
+      if (!lead) return;
+      const q = encodeURIComponent(`${lead.name} ${lead.phone}`.trim());
+      window.open(`https://www.google.com/search?q=${q}`, '_blank', 'noopener,noreferrer');
+    }
+
+    function copyField(field) {
+      const lead = state.leads[state.currentIndex];
+      if (!lead) return;
+      const map = {
+        name: lead.name,
+        phone: lead.phone,
+        address: lead.address,
+        comment: document.getElementById('callNote').value.trim() || lead.comment
+      };
+      const text = map[field] || '';
+      if (text) navigator.clipboard?.writeText(text).catch(() => {});
+    }
+
+    function appendTag(tag) {
+      const input = document.getElementById('callNote');
+      const existing = input.value.trim();
+      if (!existing) input.value = tag;
+      else if (!existing.includes(tag)) input.value = `${existing} | ${tag}`;
+      syncCurrentNote();
+      input.focus();
+    }
+
+    function syncCurrentNote() {
+      const lead = state.leads[state.currentIndex];
+      if (!lead) return;
+      lead.comment = document.getElementById('callNote').value;
+      saveState();
+      const commentEl = document.getElementById('leadCommentVal');
+      const trimmed = lead.comment.trim();
+      if (trimmed) {
+        commentEl.textContent = trimmed;
+        commentEl.classList.remove('lead-comment-empty');
+      } else {
+        commentEl.textContent = 'No notes recorded yet.';
+        commentEl.classList.add('lead-comment-empty');
+      }
+    }
+
+    function renderDialer() {
+      const card = document.getElementById('dialerCard');
+      if (!state.leads.length) {
+        card.style.display = 'none';
+        return;
+      }
+      card.style.display = 'block';
+      const lead = state.leads[state.currentIndex] || state.leads[0];
+      document.getElementById('progressText').textContent = `Lead ${state.currentIndex + 1} of ${state.leads.length} (${lead.status})`;
+
+      const lockBadge = document.getElementById('lockBadge');
+      const clearLockBtn = document.getElementById('clearLockBtn');
+      if (state.callLocked) {
+        lockBadge.textContent = 'Call Active';
+        lockBadge.className = 'lock-badge lock-active';
+        clearLockBtn.style.display = 'inline-block';
+      } else {
+        lockBadge.textContent = 'Call Ready';
+        lockBadge.className = 'lock-badge lock-idle';
+        clearLockBtn.style.display = 'none';
+      }
+
+      const prevBar = document.getElementById('prevCallBar');
+      if (state.lastCall) {
+        prevBar.style.display = 'flex';
+        document.getElementById('prevCallInfo').innerHTML = `
+          <span class="prev-call-badge">Last Dialed</span>
+          <span>${escapeHtml(state.lastCall.name)}</span>
+          <span class="prev-call-num">${escapeHtml(state.lastCall.phone)}</span>
+        `;
+      } else {
+        prevBar.style.display = 'none';
+      }
+
+      document.getElementById('leadNameVal').textContent = lead.name || '—';
+      document.getElementById('leadOwnerVal').textContent = lead.owner || state.defaultOwner || 'azhar';
+
+      const cleanPhone = sanitizeTel(lead.phone);
+      const phoneEl = document.getElementById('leadPhoneVal');
+      if (cleanPhone) {
+        phoneEl.innerHTML = `<a href="tel:${cleanPhone}" onclick="state.callLocked=true;saveState();renderDialer();">${escapeHtml(lead.phone)}</a>`;
+      } else {
+        phoneEl.textContent = lead.phone || '—';
+      }
+
+      document.getElementById('leadAddressVal').textContent = lead.address || '—';
+
+      const commentEl = document.getElementById('leadCommentVal');
+      if (lead.comment && lead.comment.trim()) {
+        commentEl.textContent = lead.comment.trim();
+        commentEl.classList.remove('lead-comment-empty');
+      } else {
+        commentEl.textContent = 'No notes recorded yet.';
+        commentEl.classList.add('lead-comment-empty');
+      }
+
+      document.getElementById('callNote').value = lead.comment || '';
+      document.getElementById('prevBtn').disabled = state.currentIndex <= 0;
+    }
+
+    function toLocalInputValue(dateObj) {
+      const pad = n => String(n).padStart(2, '0');
+      return `${dateObj.getFullYear()}-${pad(dateObj.getMonth() + 1)}-${pad(dateObj.getDate())}T${pad(dateObj.getHours())}:${pad(dateObj.getMinutes())}`;
+    }
+
+    function setQuickReminder(minutes) {
+      const target = new Date(Date.now() + minutes * 60000);
+      document.getElementById('reminderTimeInput').value = toLocalInputValue(target);
+      const lead = state.leads[state.currentIndex];
+      const noteInput = document.getElementById('reminderNoteInput');
+      if (!noteInput.value.trim() && lead) {
+        noteInput.value = `Callback: ${lead.name} (${lead.phone || 'no number'})`;
+      }
+    }
+
+    function quickRemindCurrentLead(minutes) {
+      const lead = state.leads[state.currentIndex];
+      const when = new Date(Date.now() + minutes * 60000).getTime();
+      const note = lead ? `Callback: ${lead.name} (${lead.phone})` : `Quick ${minutes}m callback`;
+      state.reminders.push({
+        id: 'rem_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        time: when,
+        note,
+        phone: lead ? lead.phone : ''
+      });
+      saveState();
+      renderReminders();
+    }
+
+    function addReminder() {
+      const timeVal = document.getElementById('reminderTimeInput').value;
+      const noteVal = document.getElementById('reminderNoteInput').value.trim();
+      if (!timeVal) {
+        showWarn('Pick a date and time for the reminder.');
+        return;
+      }
+      const ts = new Date(timeVal).getTime();
+      if (Number.isNaN(ts)) {
+        showWarn('Invalid reminder timestamp.');
+        return;
+      }
+      const lead = state.leads[state.currentIndex];
+      state.reminders.push({
+        id: 'rem_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        time: ts,
+        note: noteVal || (lead ? `Follow up with ${lead.name}` : 'Scheduled call reminder'),
+        phone: lead ? lead.phone : ''
+      });
+      document.getElementById('reminderNoteInput').value = '';
+      showWarn('');
+      saveState();
+      renderReminders();
+    }
+
+    function deleteReminder(id) {
+      state.reminders = state.reminders.filter(r => r.id !== id);
+      dueRemindersQueue = dueRemindersQueue.filter(r => r.id !== id);
+      saveState();
+      renderReminders();
+      renderDueAlerts();
+    }
+
+    function clearAllDueAlerts() {
+      dueRemindersQueue = [];
+      renderDueAlerts();
+    }
+
+    function formatCountdown(targetMs) {
+      const diffSec = Math.floor((targetMs - Date.now()) / 1000);
+      if (diffSec <= 0) return 'DUE';
+      const mins = Math.floor(diffSec / 60);
+      const hrs = Math.floor(mins / 60);
+      if (hrs > 0) return `${hrs}h ${mins % 60}m`;
+      return `${mins}m ${diffSec % 60}s`;
+    }
+
+    function renderReminders() {
+      const listEl = document.getElementById('reminderList');
+      const countEl = document.getElementById('reminderCount');
+      const sorted = [...state.reminders].sort((a, b) => a.time - b.time);
+      countEl.textContent = `${sorted.length} Active`;
+      if (!sorted.length) {
+        listEl.innerHTML = '<div class="reminder-empty-hint">No reminders scheduled yet.</div>';
+        return;
+      }
+      listEl.innerHTML = sorted.map(r => {
+        const dt = new Date(r.time);
+        const timeStr = dt.toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+        return `
+          <div class="reminder-chip">
+            <div class="reminder-chip-top">
+              <span class="reminder-chip-time">${escapeHtml(timeStr)}</span>
+              <span class="reminder-countdown">${formatCountdown(r.time)}</span>
+            </div>
+            <div class="reminder-chip-body">${escapeHtml(r.note)}</div>
+            <div class="reminder-chip-sub" style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;">
+              <span>${r.phone ? escapeHtml(r.phone) : 'General task'}</span>
+              <button type="button" class="btn-mini-del" onclick="deleteReminder('${r.id}')">Remove</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderDueAlerts() {
+      const banner = document.getElementById('dueAlertBanner');
+      const list = document.getElementById('dueAlertList');
+      if (!dueRemindersQueue.length) {
+        banner.style.display = 'none';
+        list.innerHTML = '';
+        return;
+      }
+      banner.style.display = 'block';
+      list.innerHTML = dueRemindersQueue.map(r => {
+        const clean = sanitizeTel(r.phone);
+        return `
+          <div class="due-item">
+            <div class="due-item-info"><strong>${escapeHtml(r.note)}</strong></div>
+            <div class="due-item-meta">${r.phone ? `Phone: ${escapeHtml(r.phone)}` : 'Reminder reached'}</div>
+            <div class="due-item-actions">
+              ${clean ? `<a href="tel:${clean}" class="search-btn" style="text-decoration:none;">Dial Now</a>` : ''}
+              <button type="button" class="btn-mini-del" onclick="deleteReminder('${r.id}')">Done</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function tickClockAndReminders() {
+      const now = new Date();
+      document.getElementById('liveClockTime').textContent = now.toLocaleTimeString([], { hour12: true });
+      document.getElementById('liveClockDate').textContent = now.toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' });
+      const nowMs = now.getTime();
+      let newlyDue = false;
+      for (const r of state.reminders) {
+        if (r.time <= nowMs && !state.triggeredIds.includes(r.id)) {
+          state.triggeredIds.push(r.id);
+          dueRemindersQueue.push(r);
+          newlyDue = true;
+          if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
+            new Notification('Vice CRM Reminder', { body: r.note });
+          }
+        }
+      }
+      if (newlyDue) {
+        saveState();
+        renderDueAlerts();
+      }
+      if (state.reminders.length) renderReminders();
+    }
+
+    function requestReminderPermission() {
+      const btn = document.getElementById('notifBtn');
+      if (typeof Notification === 'undefined') return;
+      Notification.requestPermission().then(perm => {
+        if (perm === 'granted') {
+          btn.textContent = 'Alerts Enabled';
+          btn.classList.add('granted');
+        }
+      });
+    }
+
+    function exportLeadsCSV() {
+      if (!state.leads.length) return;
+      const header = ['Name', 'Phone', 'Address', 'Owner', 'Status', 'Comment', 'LastDialedAt'];
+      const rows = state.leads.map(l =>
+        [l.name, l.phone, l.address, l.owner, l.status, l.comment, l.lastDialedAt || '']
+          .map(v => `"${String(v || '').replace(/"/g, '""')}"`)
+          .join(',')
+      );
+      downloadFile('vice_crm_leads.csv', [header.join(','), ...rows].join('\n'), 'text/csv;charset=utf-8;');
+    }
+
+    function exportRemindersJSON() {
+      downloadFile('vice_crm_reminders.json', JSON.stringify(state.reminders, null, 2), 'application/json');
+    }
+
+    function downloadFile(filename, content, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function clearSessionData() {
+      localStorage.removeItem(STORAGE_KEY);
+      state = {
+        leads: [],
+        currentIndex: 0,
+        callLocked: false,
+        lastCall: null,
+        reminders: [],
+        triggeredIds: [],
+        webhookUrl: '',
+        defaultOwner: document.body.dataset.owner || 'azhar'
+      };
+      dueRemindersQueue = [];
+      document.getElementById('rawData').value = '';
+      document.getElementById('extraLeadsData').value = '';
+      document.getElementById('hangupWebhookUrl').value = '';
+      showWarn('');
+      updateExtraQueueCount();
+      renderDialer();
+      renderReminders();
+      renderDueAlerts();
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      }[m]));
+    }
+
+    document.getElementById('extraLeadsData').addEventListener('input', updateExtraQueueCount);
+
+    document.addEventListener('keydown', (e) => {
+      if (!e.altKey) return;
+      const key = e.key.toLowerCase();
+      if (key === 'd') {
+        e.preventDefault();
+        dialCurrentLead();
+      } else if (key === 'n') {
+        e.preventDefault();
+        hangupAndNext();
+      } else if (key === 'p') {
+        e.preventDefault();
+        prevLead();
+      }
+    });
+
+    loadState();
+    setQuickReminder(15);
+    document.getElementById('reminderNoteInput').value = '';
+    updateExtraQueueCount();
+    renderDialer();
+    renderReminders();
+    renderDueAlerts();
+    tickClockAndReminders();
+    setInterval(tickClockAndReminders, 1000);
+
+    const existingKey = sessionStorage.getItem(SESSION_KEY_STORAGE);
+    if (existingKey) verifyClientKey(existingKey);
+  </script>
+</body>
+</html>
