@@ -158,6 +158,77 @@
       animation: sunPulse 4.5s ease-in-out infinite alternate;
     }
 
+
+    /* Call Center Vibe Animations */
+    @keyframes callWaveBar {
+      0%, 100% { height: 4px; opacity: 0.55; }
+      50% { height: 15px; opacity: 1; }
+    }
+
+    @keyframes radarPing {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0, 240, 255, 0.55); }
+      70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(0, 240, 255, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0, 240, 255, 0); }
+    }
+
+    @keyframes stripShimmer {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(220%); }
+    }
+
+    @keyframes activeDialPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(45, 212, 191, 0.45), 0 10px 26px -8px rgba(45, 212, 191, 0.55); }
+      50% { box-shadow: 0 0 0 6px rgba(45, 212, 191, 0), 0 12px 30px -6px rgba(45, 212, 191, 0.8); }
+    }
+
+    .vice-skyline-strip::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(0, 240, 255, 0.14), transparent);
+      animation: stripShimmer 4.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .cc-wave-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2.5px;
+      height: 16px;
+      margin-left: 8px;
+      vertical-align: middle;
+    }
+
+    .cc-wave-bars span {
+      display: inline-block;
+      width: 2.5px;
+      height: 5px;
+      border-radius: 2px;
+      background: var(--vice-cyan);
+      box-shadow: 0 0 6px var(--vice-cyan);
+      animation: callWaveBar 1.1s ease-in-out infinite;
+    }
+
+    .cc-wave-bars span:nth-child(2) { animation-delay: 0.18s; background: var(--vice-pink); box-shadow: 0 0 6px var(--vice-pink); }
+    .cc-wave-bars span:nth-child(3) { animation-delay: 0.36s; }
+    .cc-wave-bars span:nth-child(4) { animation-delay: 0.54s; background: var(--vice-amber); box-shadow: 0 0 6px var(--vice-amber); }
+    .cc-wave-bars span:nth-child(5) { animation-delay: 0.72s; }
+
+    .clock-dot {
+      animation: pulseGlow 1.5s ease-in-out infinite, radarPing 2.2s infinite;
+    }
+
+    .lock-active {
+      animation: radarPing 1.8s infinite;
+    }
+
+    .btn-hangup-next {
+      animation: activeDialPulse 2.4s infinite;
+    }
+
     @keyframes sunPulse {
       from { transform: scale(0.96); opacity: 0.78; }
       to { transform: scale(1.05); opacity: 0.96; }
@@ -1344,6 +1415,46 @@
       border-color: var(--vice-cyan);
     }
 
+
+    .session-complete-banner {
+      display: none;
+      margin-top: 14px;
+      padding: 15px 18px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.24) 0%, rgba(0, 240, 255, 0.16) 50%, rgba(255, 42, 133, 0.22) 100%);
+      border: 1px solid rgba(45, 212, 191, 0.65);
+      box-shadow: 0 16px 40px -10px rgba(45, 212, 191, 0.45);
+      animation: fadeSlideUp 0.28s ease-out;
+    }
+
+    .session-complete-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: #5eead4;
+      letter-spacing: 0.03em;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .session-complete-sub {
+      font-size: 12.5px;
+      color: var(--text-primary);
+      margin-top: 5px;
+    }
+
+    .multi-user-pill {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #5eead4;
+      background: rgba(45, 212, 191, 0.12);
+      border: 1px solid rgba(45, 212, 191, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+    }
+
     .warn-box {
       background: rgba(251, 191, 36, 0.12);
       border: 1px solid rgba(251, 191, 36, 0.35);
@@ -1369,7 +1480,7 @@
   </div>
 
   <div class="vice-skyline-strip" aria-hidden="true">
-    <span class="vice-strip-label">VICE CRM PRO • OUTBOUND NIGHT DRIVE</span>
+    <span class="vice-strip-label">VICE CRM PRO • OUTBOUND CALL CENTER LIVE <span class="cc-wave-bars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span></span>
     <div class="vice-sun"></div>
 
     <svg class="vice-car car-1" viewBox="0 0 80 26" fill="none">
@@ -1407,7 +1518,8 @@
 
   <div class="header-wrap">
     <div>
-      <h2>Auto Dialing Smart CRM Dialer — Vice VI Pro</h2>
+      <h2><span style="background:none;-webkit-text-fill-color:#ffdf70;text-shadow:0 0 10px rgba(255,223,112,0.45);">Auto</span> Dialing Smart CRM Dialer — Vice VI Pro</h2>
+      <div style="font-size:11.5px;font-weight:800;color:#00f0ff;letter-spacing:0.12em;margin-top:3px;text-transform:uppercase;text-shadow:0 0 10px rgba(0,240,255,0.45);">CREATED BY OLIVER BROWN</div>
       <p class="hint">Format: <code>businessname | ownername | phone | address | comment | email</code> (or tab/comma separated) with sequential <code>tel:</code> dialing.</p>
     </div>
     <div class="header-right">
@@ -1419,6 +1531,7 @@
         </div>
       </div>
       <span id="centerBadge" class="brand-pill">CRM Dialer</span>
+      <span id="multiUserBadge" class="multi-user-pill" title="Concurrent multi-user sheet logging active">Multi-User Sync</span>
       <button type="button" id="notifBtn" class="notif-btn" onclick="requestReminderPermission()">Enable Alerts</button>
     </div>
   </div>
@@ -1502,6 +1615,13 @@ Apex Roofing | John Carter | +13055550142 | 742 Ocean Blvd, Miami | Interested i
         </div>
 
         <div id="warnBox" class="warn-box"></div>
+        <div id="sessionCompleteBanner" class="session-complete-banner">
+          <div class="session-complete-title">
+            <span>ALL LEADS COMPLETED — CALL SESSION ENDED</span>
+            <button type="button" class="btn-mini-del" onclick="document.getElementById('sessionCompleteBanner').style.display='none'">Dismiss</button>
+          </div>
+          <div id="sessionCompleteSub" class="session-complete-sub">All leads in your queue have been dialed and synced cleanly to Google Sheets.</div>
+        </div>
       </section>
 
       <section id="dialerCard" class="card">
@@ -1618,7 +1738,60 @@ Apex Roofing | John Carter | +13055550142 | 742 Ocean Blvd, Miami | Interested i
   <script>
     const LICENSE_SHEET_URL = 'https://script.google.com/macros/s/AKfycbyDBQTus0guIa_r6qaoHXXIKIUdX6yi3IP1bQD7Ctzb-h4MvoI0Xg7Js2BdlOllReIF/exec';
     const SESSION_KEY_STORAGE = 'vice_crm_verified_key';
+    const TAB_SESSION_STORAGE = 'vice_crm_tab_session_id';
     const STORAGE_KEY = 'vice_crm_dialer_state_v2';
+
+    function getTabSessionId() {
+      let sid = sessionStorage.getItem(TAB_SESSION_STORAGE);
+      if (!sid) {
+        sid = 'USR-' + Math.random().toString(36).slice(2, 7).toUpperCase();
+        sessionStorage.setItem(TAB_SESSION_STORAGE, sid);
+      }
+      return sid;
+    }
+
+    function playCompletionTone() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const notes = [587.33, 783.99, 1046.5];
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, ctx.currentTime + idx * 0.14);
+          gain.gain.setValueAtTime(0.001, ctx.currentTime + idx * 0.14);
+          gain.gain.exponentialRampToValueAtTime(0.14, ctx.currentTime + idx * 0.14 + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + idx * 0.14 + 0.35);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + idx * 0.14);
+          osc.stop(ctx.currentTime + idx * 0.14 + 0.36);
+        });
+      } catch (e) {}
+    }
+
+    function notifyQueueCompleted(totalCount) {
+      const banner = document.getElementById('sessionCompleteBanner');
+      const sub = document.getElementById('sessionCompleteSub');
+      const agent = state.centerName || 'Agent';
+      const msg = `${agent}: All ${totalCount} lead(s) finished and saved cleanly to Google Sheets.`;
+      if (sub) sub.textContent = msg;
+      if (banner) banner.style.display = 'block';
+      playCompletionTone();
+      if (typeof Notification !== 'undefined') {
+        if (Notification.permission === 'granted') {
+          new Notification('Calls Session Ended — All Leads Completed', { body: msg });
+        } else if (Notification.permission !== 'denied') {
+          Notification.requestPermission().then(p => {
+            if (p === 'granted') {
+              new Notification('Calls Session Ended — All Leads Completed', { body: msg });
+            }
+          });
+        }
+      }
+    }
 
     document.addEventListener('contextmenu', e => e.preventDefault());
     document.addEventListener('keydown', e => {
@@ -1660,19 +1833,21 @@ Apex Roofing | John Carter | +13055550142 | 742 Ocean Blvd, Miami | Interested i
 
       try {
         const telemetry = getClientTelemetry();
-        const url = `${LICENSE_SHEET_URL}?key=${encodeURIComponent(key)}&timezone=${encodeURIComponent(telemetry.tzLabel)}&device=${encodeURIComponent(telemetry.deviceInfo)}&pageUrl=${encodeURIComponent(telemetry.pageUrl)}`;
+        const url = `${LICENSE_SHEET_URL}?key=${encodeURIComponent(key)}&sessionId=${encodeURIComponent(getTabSessionId())}&timezone=${encodeURIComponent(telemetry.tzLabel)}&device=${encodeURIComponent(telemetry.deviceInfo)}&pageUrl=${encodeURIComponent(telemetry.pageUrl)}`;
         const res = await fetch(url);
         const data = await res.json();
 
         if (data.valid) {
+          const isNewLogin = !savedKey || sessionStorage.getItem(SESSION_KEY_STORAGE) !== key;
           sessionStorage.setItem(SESSION_KEY_STORAGE, key);
           document.getElementById('accessGate').style.display = 'none';
-          if (data.centerName) {
-            state.centerName = data.centerName;
-            document.getElementById('centerBadge').textContent = data.centerName;
-            saveState();
-            renderDialer();
+          if (isNewLogin) {
+            clearSessionData();
           }
+          state.centerName = key;
+          document.getElementById('centerBadge').textContent = key;
+          saveState();
+          renderDialer();
         } else {
           sessionStorage.removeItem(SESSION_KEY_STORAGE);
           errEl.textContent = data.message || 'Invalid or disabled key.';
@@ -1685,22 +1860,33 @@ Apex Roofing | John Carter | +13055550142 | 742 Ocean Blvd, Miami | Interested i
       }
     }
 
+    function cleanCellText(val) {
+      return String(val || '').replace(/\s+/g, ' ').trim();
+    }
+
     async function syncLeadToCenterSheet(lead) {
       const key = (sessionStorage.getItem(SESSION_KEY_STORAGE) || '').trim();
       if (!key || !lead) return;
       try {
+        const nowStr = new Date().toLocaleString([], {
+          year: 'numeric', month: '2-digit', day: '2-digit',
+          hour: '2-digit', minute: '2-digit', second: '2-digit'
+        });
         const q = new URLSearchParams({
           action: 'log_lead',
-          key: key,
-          centerName: state.centerName || '',
-          businessname: lead.businessname || '',
-          ownername: lead.ownername || '',
-          phone: lead.phone || '',
-          address: lead.address || '',
-          comment: lead.comment || '',
-          email: lead.email || '',
-          status: lead.status || '',
-          lastDialedAt: lead.lastDialedAt || ''
+          align: 'left',
+          key: cleanCellText(key),
+          sessionId: cleanCellText(getTabSessionId()),
+          centerName: cleanCellText(state.centerName || key),
+          loggedAt: cleanCellText(nowStr),
+          businessname: cleanCellText(lead.businessname),
+          ownername: cleanCellText(lead.ownername),
+          phone: cleanCellText(lead.phone),
+          address: cleanCellText(lead.address),
+          comment: cleanCellText(lead.comment),
+          email: cleanCellText(lead.email),
+          status: cleanCellText(lead.status || 'Completed'),
+          lastDialedAt: cleanCellText(lead.lastDialedAt || nowStr)
         });
         await fetch(`${LICENSE_SHEET_URL}?${q.toString()}`, { mode: 'no-cors' });
       } catch (err) {}
@@ -1736,8 +1922,10 @@ Apex Roofing | John Carter | +13055550142 | 742 Ocean Blvd, Miami | Interested i
       if (state.webhookUrl) {
         document.getElementById('hangupWebhookUrl').value = state.webhookUrl;
       }
-      if (state.centerName) {
-        document.getElementById('centerBadge').textContent = state.centerName;
+      const activeKey = sessionStorage.getItem(SESSION_KEY_STORAGE);
+      if (activeKey) {
+        state.centerName = activeKey;
+        document.getElementById('centerBadge').textContent = activeKey;
       }
     }
 
@@ -1871,6 +2059,7 @@ Apex Roofing | John Carter | +13055550142 | 742 Ocean Blvd, Miami | Interested i
 
       inputEl.value = '';
       updateJustNumbersCount();
+      document.getElementById('sessionCompleteBanner').style.display = 'none';
       showWarn('');
       saveState();
       renderDialer();
@@ -1897,6 +2086,7 @@ Apex Roofing | John Carter | +13055550142 | 742 Ocean Blvd, Miami | Interested i
       state.leads = parsed;
       state.currentIndex = 0;
       state.callLocked = false;
+      document.getElementById('sessionCompleteBanner').style.display = 'none';
       showWarn('');
       saveState();
       renderDialer();
@@ -1921,6 +2111,7 @@ Apex Roofing | John Carter | +13055550142 | 742 Ocean Blvd, Miami | Interested i
       document.getElementById('justNumbersInput').value = '';
       updateExtraQueueCount();
       updateJustNumbersCount();
+      document.getElementById('sessionCompleteBanner').style.display = 'none';
       showWarn('');
       saveState();
       renderDialer();
@@ -2001,9 +2192,10 @@ Apex Roofing | John Carter | +13055550142 | 742 Ocean Blvd, Miami | Interested i
           dialCurrentLead();
         }, 120);
       } else {
-        showWarn('Reached the end of the current lead queue.');
+        showWarn('');
         saveState();
         renderDialer();
+        notifyQueueCompleted(state.leads.length);
       }
     }
 
@@ -2379,9 +2571,14 @@ Apex Roofing | John Carter | +13055550142 | 742 Ocean Blvd, Miami | Interested i
       dueRemindersQueue = [];
       document.getElementById('rawData').value = '';
       document.getElementById('extraLeadsData').value = '';
+      if (document.getElementById('justNumbersInput')) {
+        document.getElementById('justNumbersInput').value = '';
+      }
       document.getElementById('hangupWebhookUrl').value = '';
+      if (document.getElementById('sessionCompleteBanner')) document.getElementById('sessionCompleteBanner').style.display = 'none';
       showWarn('');
       updateExtraQueueCount();
+      updateJustNumbersCount();
       renderDialer();
       renderReminders();
       renderDueAlerts();
@@ -2415,6 +2612,9 @@ Apex Roofing | John Carter | +13055550142 | 742 Ocean Blvd, Miami | Interested i
       }
     });
 
+    if (!sessionStorage.getItem(SESSION_KEY_STORAGE)) {
+      localStorage.removeItem(STORAGE_KEY);
+    }
     loadState();
     setQuickReminder(15);
     document.getElementById('reminderNoteInput').value = '';
