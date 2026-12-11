@@ -10,9 +10,9 @@
   <style>
     :root {
       --bg-base: #06030f;
-      --bg-surface: rgba(18, 9, 36, 0.86);
-      --bg-elevated: rgba(31, 15, 58, 0.74);
-      --bg-input: rgba(9, 4, 20, 0.94);
+      --bg-surface: rgba(18, 9, 36, 0.94);
+      --bg-elevated: rgba(31, 15, 58, 0.85);
+      --bg-input: rgba(9, 4, 20, 0.96);
       --border-subtle: rgba(255, 123, 196, 0.16);
       --border-strong: rgba(0, 240, 255, 0.34);
       --border-glow: rgba(255, 42, 133, 0.5);
@@ -28,7 +28,7 @@
       --grad-primary: linear-gradient(135deg, #ff2a85 0%, #ff6b4a 52%, #f59e0b 100%);
       --grad-primary-hover: linear-gradient(135deg, #ff4796 0%, #ff8266 52%, #fbbf24 100%);
       --grad-ai: linear-gradient(135deg, rgba(255, 42, 133, 0.28) 0%, rgba(0, 240, 255, 0.22) 100%);
-      --shadow-card: 0 28px 65px -15px rgba(0, 0, 0, 0.85), 0 0 32px -14px rgba(255, 42, 133, 0.26), inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+      --shadow-card: 0 18px 40px -12px rgba(0, 0, 0, 0.8), inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
     }
 
     *, *::before, *::after {
@@ -39,10 +39,9 @@
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       background-color: var(--bg-base);
       background-image:
-        radial-gradient(circle at 10% 10%, rgba(255, 42, 133, 0.24) 0px, transparent 42%),
-        radial-gradient(circle at 90% 8%, rgba(0, 240, 255, 0.18) 0px, transparent 40%),
-        radial-gradient(circle at 50% 0%, rgba(168, 85, 247, 0.2) 0px, transparent 52%),
-        radial-gradient(circle at 85% 92%, rgba(255, 123, 84, 0.16) 0px, transparent 45%);
+        radial-gradient(circle at 10% 10%, rgba(255, 42, 133, 0.22) 0px, transparent 42%),
+        radial-gradient(circle at 90% 8%, rgba(0, 240, 255, 0.16) 0px, transparent 40%),
+        radial-gradient(circle at 50% 0%, rgba(168, 85, 247, 0.18) 0px, transparent 52%);
       color: var(--text-primary);
       padding: 18px 20px 48px;
       max-width: 1340px;
@@ -66,11 +65,11 @@
     .gate-card {
       width: 100%;
       max-width: 400px;
-      background: rgba(18, 9, 36, 0.96);
+      background: rgba(18, 9, 36, 0.98);
       border: 1px solid rgba(255, 42, 133, 0.45);
       border-radius: 20px;
       padding: 28px 24px;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85), 0 0 30px rgba(255, 42, 133, 0.25);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85);
       text-align: center;
     }
 
@@ -140,9 +139,9 @@
       border-radius: 16px;
       margin-bottom: 16px;
       overflow: hidden;
-      background: linear-gradient(180deg, rgba(255, 42, 133, 0.2) 0%, rgba(255, 123, 84, 0.14) 55%, rgba(9, 4, 20, 0.94) 100%);
+      background: linear-gradient(180deg, rgba(255, 42, 133, 0.2) 0%, rgba(255, 123, 84, 0.14) 55%, rgba(9, 4, 20, 0.96) 100%);
       border: 1px solid rgba(255, 42, 133, 0.36);
-      box-shadow: 0 12px 35px -12px rgba(255, 42, 133, 0.38);
+      contain: strict;
     }
 
     .vice-sun {
@@ -153,51 +152,19 @@
       height: 40px;
       border-radius: 50%;
       background: linear-gradient(180deg, #fde047 0%, #ff7b54 55%, #ff2a85 100%);
-      box-shadow: 0 0 26px rgba(255, 123, 84, 0.78);
-      opacity: 0.88;
-      animation: sunPulse 4.5s ease-in-out infinite alternate;
+      opacity: 0.9;
     }
 
-
-    /* Call Center Vibe Animations */
     @keyframes callWaveBar {
-      0%, 100% { height: 4px; opacity: 0.55; }
-      50% { height: 15px; opacity: 1; }
-    }
-
-    @keyframes radarPing {
-      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0, 240, 255, 0.55); }
-      70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(0, 240, 255, 0); }
-      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0, 240, 255, 0); }
-    }
-
-    @keyframes stripShimmer {
-      0% { transform: translateX(-100%); }
-      100% { transform: translateX(220%); }
-    }
-
-    @keyframes activeDialPulse {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(45, 212, 191, 0.45), 0 10px 26px -8px rgba(45, 212, 191, 0.55); }
-      50% { box-shadow: 0 0 0 6px rgba(45, 212, 191, 0), 0 12px 30px -6px rgba(45, 212, 191, 0.8); }
-    }
-
-    .vice-skyline-strip::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 45%;
-      height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(0, 240, 255, 0.14), transparent);
-      animation: stripShimmer 4.5s ease-in-out infinite;
-      pointer-events: none;
+      0%, 100% { transform: scaleY(0.35); opacity: 0.6; }
+      50% { transform: scaleY(1); opacity: 1; }
     }
 
     .cc-wave-bars {
       display: inline-flex;
       align-items: flex-end;
       gap: 2.5px;
-      height: 16px;
+      height: 15px;
       margin-left: 8px;
       vertical-align: middle;
     }
@@ -205,34 +172,18 @@
     .cc-wave-bars span {
       display: inline-block;
       width: 2.5px;
-      height: 5px;
+      height: 14px;
       border-radius: 2px;
       background: var(--vice-cyan);
-      box-shadow: 0 0 6px var(--vice-cyan);
-      animation: callWaveBar 1.1s ease-in-out infinite;
+      transform-origin: bottom;
+      will-change: transform;
+      animation: callWaveBar 1.2s ease-in-out infinite;
     }
 
-    .cc-wave-bars span:nth-child(2) { animation-delay: 0.18s; background: var(--vice-pink); box-shadow: 0 0 6px var(--vice-pink); }
-    .cc-wave-bars span:nth-child(3) { animation-delay: 0.36s; }
-    .cc-wave-bars span:nth-child(4) { animation-delay: 0.54s; background: var(--vice-amber); box-shadow: 0 0 6px var(--vice-amber); }
-    .cc-wave-bars span:nth-child(5) { animation-delay: 0.72s; }
-
-    .clock-dot {
-      animation: pulseGlow 1.5s ease-in-out infinite, radarPing 2.2s infinite;
-    }
-
-    .lock-active {
-      animation: radarPing 1.8s infinite;
-    }
-
-    .btn-hangup-next {
-      animation: activeDialPulse 2.4s infinite;
-    }
-
-    @keyframes sunPulse {
-      from { transform: scale(0.96); opacity: 0.78; }
-      to { transform: scale(1.05); opacity: 0.96; }
-    }
+    .cc-wave-bars span:nth-child(2) { animation-delay: 0.2s; background: var(--vice-pink); }
+    .cc-wave-bars span:nth-child(3) { animation-delay: 0.4s; }
+    .cc-wave-bars span:nth-child(4) { animation-delay: 0.6s; background: var(--vice-amber); }
+    .cc-wave-bars span:nth-child(5) { animation-delay: 0.8s; }
 
     .vice-road {
       position: absolute;
@@ -251,12 +202,13 @@
       width: 200%;
       height: 2px;
       background: repeating-linear-gradient(90deg, rgba(0, 240, 255, 0.65) 0px, rgba(0, 240, 255, 0.65) 22px, transparent 22px, transparent 48px);
-      animation: roadScroll 2.2s linear infinite;
+      will-change: transform;
+      animation: roadScroll 2.4s linear infinite;
     }
 
     @keyframes roadScroll {
-      from { transform: translateX(0); }
-      to { transform: translateX(-48px); }
+      from { transform: translate3d(0, 0, 0); }
+      to { transform: translate3d(-48px, 0, 0); }
     }
 
     .vice-car {
@@ -265,20 +217,21 @@
       width: 68px;
       height: 22px;
       pointer-events: none;
+      will-change: transform;
     }
 
-    .car-1 { animation: driveRight 11s linear infinite; }
-    .car-2 { animation: driveRight 16s linear infinite; animation-delay: -5.5s; bottom: 6px; transform: scale(0.88); }
-    .car-3 { animation: driveLeft 13s linear infinite; bottom: 8px; transform: scale(0.82); }
+    .car-1 { animation: driveRight 12s linear infinite; }
+    .car-2 { animation: driveRight 17s linear infinite; animation-delay: -6s; bottom: 6px; }
+    .car-3 { animation: driveLeft 14s linear infinite; bottom: 8px; }
 
     @keyframes driveRight {
-      0% { left: -90px; }
-      100% { left: calc(100% + 90px); }
+      0% { transform: translate3d(-90px, 0, 0); }
+      100% { transform: translate3d(1400px, 0, 0); }
     }
 
     @keyframes driveLeft {
-      0% { left: calc(100% + 90px); }
-      100% { left: -90px; }
+      0% { transform: translate3d(1400px, 0, 0); }
+      100% { transform: translate3d(-90px, 0, 0); }
     }
 
     .vice-strip-label {
@@ -289,8 +242,7 @@
       font-weight: 800;
       letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.78);
-      text-shadow: 0 0 10px rgba(255, 42, 133, 0.75);
+      color: rgba(255, 255, 255, 0.85);
     }
 
     .header-wrap {
@@ -322,9 +274,8 @@
     }
 
     .live-clock-box {
-      background: linear-gradient(135deg, rgba(16, 8, 34, 0.92) 0%, rgba(34, 14, 62, 0.9) 100%);
+      background: linear-gradient(135deg, rgba(16, 8, 34, 0.95) 0%, rgba(34, 14, 62, 0.95) 100%);
       border: 1px solid rgba(0, 240, 255, 0.38);
-      box-shadow: 0 0 20px -6px rgba(0, 240, 255, 0.35);
       border-radius: 12px;
       padding: 6px 13px;
       display: flex;
@@ -337,13 +288,6 @@
       height: 8px;
       border-radius: 50%;
       background: var(--vice-cyan);
-      box-shadow: 0 0 10px var(--vice-cyan);
-      animation: pulseGlow 1.5s ease-in-out infinite;
-    }
-
-    @keyframes pulseGlow {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.45; transform: scale(0.85); }
     }
 
     .clock-time {
@@ -433,12 +377,10 @@
 
     .due-alert-banner {
       display: none;
-      background: linear-gradient(135deg, rgba(255, 42, 133, 0.28) 0%, rgba(24, 11, 46, 0.96) 100%);
+      background: linear-gradient(135deg, rgba(255, 42, 133, 0.28) 0%, rgba(24, 11, 46, 0.98) 100%);
       border: 1px solid var(--vice-pink);
-      box-shadow: 0 18px 45px -10px rgba(255, 42, 133, 0.5);
       border-radius: 16px;
       padding: 14px 16px;
-      animation: fadeSlideUp 0.25s ease-out;
     }
 
     .due-alert-header {
@@ -458,7 +400,7 @@
     }
 
     .due-item {
-      background: rgba(9, 4, 20, 0.86);
+      background: rgba(9, 4, 20, 0.92);
       border: 1px solid rgba(0, 240, 255, 0.32);
       border-radius: 12px;
       padding: 11px 12px;
@@ -486,8 +428,6 @@
 
     .left-reminder-panel {
       background: var(--bg-surface);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
       border: 1px solid rgba(255, 42, 133, 0.36);
       border-radius: 18px;
       padding: 16px;
@@ -580,7 +520,6 @@
       font-weight: 700;
       letter-spacing: 0.02em;
       border-radius: 10px;
-      box-shadow: 0 8px 22px -6px rgba(255, 42, 133, 0.55);
     }
 
     .btn-add-reminder:hover:not(:disabled) {
@@ -618,18 +557,15 @@
     }
 
     .reminder-chip {
-      background: rgba(11, 5, 24, 0.86);
+      background: rgba(11, 5, 24, 0.92);
       border: 1px solid rgba(255, 42, 133, 0.26);
       border-left: 3px solid var(--vice-cyan);
       border-radius: 11px;
       padding: 9px 11px;
       font-size: 12px;
-      animation: fadeSlideUp 0.22s ease-out;
-      transition: transform 0.18s ease, border-color 0.18s ease;
     }
 
     .reminder-chip:hover {
-      transform: translateX(3px);
       border-color: var(--vice-cyan);
     }
 
@@ -681,8 +617,6 @@
 
     .setup-panel {
       background: var(--bg-surface);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
       border: 1px solid var(--border-subtle);
       border-radius: 18px;
       padding: 18px;
@@ -700,7 +634,6 @@
       font-family: 'JetBrains Mono', monospace;
       border-radius: 12px;
       resize: vertical;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     textarea#rawData {
@@ -727,13 +660,13 @@
     input#reminderNoteInput:focus {
       outline: none;
       border-color: var(--vice-cyan);
-      box-shadow: 0 0 0 3px rgba(0, 240, 255, 0.15);
+      box-shadow: 0 0 0 2px rgba(0, 240, 255, 0.18);
     }
 
     .just-numbers-box {
       margin-top: 14px;
       padding: 13px 14px;
-      background: linear-gradient(135deg, rgba(255, 42, 133, 0.08) 0%, rgba(31, 15, 58, 0.72) 100%);
+      background: linear-gradient(135deg, rgba(255, 42, 133, 0.08) 0%, rgba(31, 15, 58, 0.85) 100%);
       border: 1px solid rgba(255, 42, 133, 0.28);
       border-radius: 14px;
     }
@@ -772,13 +705,13 @@
     textarea#justNumbersInput:focus {
       outline: none;
       border-color: var(--vice-pink);
-      box-shadow: 0 0 0 3px rgba(255, 42, 133, 0.16);
+      box-shadow: 0 0 0 2px rgba(255, 42, 133, 0.18);
     }
 
     .inject-leads-box {
       margin-top: 14px;
       padding: 13px 14px;
-      background: linear-gradient(135deg, rgba(0, 240, 255, 0.06) 0%, rgba(31, 15, 58, 0.72) 100%);
+      background: linear-gradient(135deg, rgba(0, 240, 255, 0.06) 0%, rgba(31, 15, 58, 0.85) 100%);
       border: 1px solid rgba(0, 240, 255, 0.25);
       border-radius: 14px;
     }
@@ -845,7 +778,6 @@
       color: var(--text-secondary);
       font-size: 12.5px;
       border-radius: 10px;
-      transition: all 0.2s ease;
     }
 
     .btn-row {
@@ -864,7 +796,7 @@
       border: 1px solid var(--border-subtle);
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
     }
 
     button:active:not(:disabled) {
@@ -881,12 +813,11 @@
       border: none;
       color: #ffffff;
       flex: 1;
-      box-shadow: 0 10px 26px -8px rgba(255, 42, 133, 0.6);
+      box-shadow: 0 8px 20px -6px rgba(255, 42, 133, 0.55);
     }
 
     .btn-start:hover:not(:disabled) {
       background: var(--grad-primary-hover);
-      box-shadow: 0 12px 30px -6px rgba(255, 107, 74, 0.7);
     }
 
     .btn-secondary {
@@ -895,27 +826,19 @@
     }
 
     .btn-secondary:hover:not(:disabled) {
-      background: rgba(48, 22, 88, 0.9);
+      background: rgba(48, 22, 88, 0.95);
       color: var(--text-primary);
       border-color: rgba(255, 42, 133, 0.38);
     }
 
     .card {
       background: var(--bg-surface);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
       border: 1px solid var(--border-glow);
       border-radius: 20px;
       padding: 20px 22px;
       margin-top: 18px;
       display: none;
       box-shadow: var(--shadow-card);
-      animation: fadeSlideUp 0.28s ease-out;
-    }
-
-    @keyframes fadeSlideUp {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
     }
 
     .top-bar {
@@ -944,7 +867,6 @@
       height: 9px;
       border-radius: 50%;
       background: var(--vice-cyan);
-      box-shadow: 0 0 12px var(--vice-cyan);
     }
 
     .lock-group {
@@ -966,7 +888,6 @@
       background: rgba(255, 42, 133, 0.18);
       border: 1px solid rgba(255, 42, 133, 0.45);
       color: #ff9ec7;
-      box-shadow: 0 0 18px rgba(255, 42, 133, 0.2);
     }
 
     .lock-idle {
@@ -1080,17 +1001,15 @@
       justify-content: space-between;
       align-items: flex-start;
       gap: 10px;
-      transition: border-color 0.2s ease, background 0.2s ease, transform 0.18s ease;
     }
 
     .field-box:hover {
       border-color: var(--border-strong);
-      background: rgba(39, 19, 72, 0.84);
-      transform: translateY(-1px);
+      background: rgba(39, 19, 72, 0.92);
     }
 
     .field-box-owner {
-      background: linear-gradient(145deg, rgba(255, 42, 133, 0.18) 0%, rgba(28, 13, 54, 0.88) 100%);
+      background: linear-gradient(145deg, rgba(255, 42, 133, 0.18) 0%, rgba(28, 13, 54, 0.92) 100%);
       border: 1px solid rgba(255, 42, 133, 0.38);
     }
 
@@ -1100,7 +1019,7 @@
 
     .field-box-full {
       grid-column: 1 / -1;
-      background: linear-gradient(135deg, rgba(16, 7, 34, 0.82) 0%, rgba(31, 15, 58, 0.82) 100%);
+      background: linear-gradient(135deg, rgba(16, 7, 34, 0.9) 0%, rgba(31, 15, 58, 0.9) 100%);
       border: 1px solid rgba(0, 240, 255, 0.22);
     }
 
@@ -1173,7 +1092,6 @@
       font-size: 11px;
       border-radius: 8px;
       white-space: nowrap;
-      box-shadow: 0 4px 14px -4px rgba(255, 42, 133, 0.5);
     }
 
     .search-btn:hover:not(:disabled) {
@@ -1252,7 +1170,7 @@
     }
 
     .copy-btn {
-      background: rgba(10, 5, 22, 0.85);
+      background: rgba(10, 5, 22, 0.9);
       border: 1px solid var(--border-subtle);
       color: var(--text-secondary);
       padding: 5px 10px;
@@ -1277,7 +1195,7 @@
     }
 
     .tag-btn {
-      background: rgba(14, 7, 30, 0.82);
+      background: rgba(14, 7, 30, 0.9);
       color: var(--text-secondary);
       border: 1px solid var(--border-subtle);
       padding: 5px 10px;
@@ -1303,7 +1221,6 @@
       font-size: 13.5px;
       border-radius: 11px;
       margin-top: 10px;
-      transition: all 0.2s ease;
     }
 
     .action-cluster {
@@ -1321,7 +1238,7 @@
 
     .btn-prev:hover:not(:disabled) {
       color: var(--text-primary);
-      background: rgba(48, 22, 88, 0.9);
+      background: rgba(48, 22, 88, 0.95);
     }
 
     .btn-redial {
@@ -1342,16 +1259,15 @@
       font-weight: 700;
       flex: 1.5;
       font-size: 14px;
-      box-shadow: 0 10px 26px -8px rgba(45, 212, 191, 0.55);
+      box-shadow: 0 8px 20px -6px rgba(45, 212, 191, 0.45);
     }
 
     .btn-hangup-next:hover:not(:disabled) {
-      filter: brightness(1.08);
-      box-shadow: 0 12px 30px -6px rgba(45, 212, 191, 0.7);
+      filter: brightness(1.06);
     }
 
     .callback-near-hangup {
-      background: rgba(10, 5, 22, 0.88);
+      background: rgba(10, 5, 22, 0.92);
       border: 1px solid rgba(0, 240, 255, 0.3);
       border-radius: 11px;
       padding: 7px 12px;
@@ -1415,7 +1331,6 @@
       border-color: var(--vice-cyan);
     }
 
-
     .session-complete-banner {
       display: none;
       margin-top: 14px;
@@ -1423,8 +1338,6 @@
       border-radius: 16px;
       background: linear-gradient(135deg, rgba(16, 185, 129, 0.24) 0%, rgba(0, 240, 255, 0.16) 50%, rgba(255, 42, 133, 0.22) 100%);
       border: 1px solid rgba(45, 212, 191, 0.65);
-      box-shadow: 0 16px 40px -10px rgba(45, 212, 191, 0.45);
-      animation: fadeSlideUp 0.28s ease-out;
     }
 
     .session-complete-title {
@@ -1531,7 +1444,7 @@
         </div>
       </div>
       <span id="centerBadge" class="brand-pill">CRM Dialer</span>
-      <span id="multiUserBadge" class="multi-user-pill" title="Concurrent multi-user sheet logging active">Multi-User Sync</span>
+      <span id="multiUserBadge" class="multi-user-pill" title="Batch sync at session end for zero-lag calling">Batch Sheet Sync</span>
       <button type="button" id="notifBtn" class="notif-btn" onclick="requestReminderPermission()">Enable Alerts</button>
     </div>
   </div>
@@ -1728,6 +1641,7 @@ Apex Roofing | John Carter | +13055550142 | 742 Ocean Blvd, Miami | Interested i
         </div>
 
         <div class="footer-actions">
+          <button type="button" class="export-btn" onclick="syncAllLeadsBatchNow()">Sync All to Sheet Now</button>
           <button type="button" class="export-btn" onclick="exportLeadsCSV()">Export Leads CSV</button>
           <button type="button" class="export-btn" onclick="exportRemindersJSON()">Export Reminders JSON</button>
         </div>
@@ -1740,6 +1654,9 @@ Apex Roofing | John Carter | +13055550142 | 742 Ocean Blvd, Miami | Interested i
     const SESSION_KEY_STORAGE = 'vice_crm_verified_key';
     const TAB_SESSION_STORAGE = 'vice_crm_tab_session_id';
     const STORAGE_KEY = 'vice_crm_dialer_state_v2';
+
+    let saveTimer = null;
+    let isBatchSyncing = false;
 
     function getTabSessionId() {
       let sid = sessionStorage.getItem(TAB_SESSION_STORAGE);
@@ -1776,20 +1693,12 @@ Apex Roofing | John Carter | +13055550142 | 742 Ocean Blvd, Miami | Interested i
       const banner = document.getElementById('sessionCompleteBanner');
       const sub = document.getElementById('sessionCompleteSub');
       const agent = state.centerName || 'Agent';
-      const msg = `${agent}: All ${totalCount} lead(s) finished and saved cleanly to Google Sheets.`;
+      const msg = `${agent}: All ${totalCount} lead(s) finished and synced in one batch to Google Sheets.`;
       if (sub) sub.textContent = msg;
       if (banner) banner.style.display = 'block';
       playCompletionTone();
-      if (typeof Notification !== 'undefined') {
-        if (Notification.permission === 'granted') {
-          new Notification('Calls Session Ended — All Leads Completed', { body: msg });
-        } else if (Notification.permission !== 'denied') {
-          Notification.requestPermission().then(p => {
-            if (p === 'granted') {
-              new Notification('Calls Session Ended — All Leads Completed', { body: msg });
-            }
-          });
-        }
+      if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
+        new Notification('Calls Session Ended — All Leads Completed', { body: msg });
       }
     }
 
@@ -1864,32 +1773,55 @@ Apex Roofing | John Carter | +13055550142 | 742 Ocean Blvd, Miami | Interested i
       return String(val || '').replace(/\s+/g, ' ').trim();
     }
 
-    async function syncLeadToCenterSheet(lead) {
+    // One-shot batch sync: sends all unsynced leads in a single non-blocking burst at session end (or manual sync)
+    async function syncAllLeadsBatchNow(onlyUnsynced = true) {
       const key = (sessionStorage.getItem(SESSION_KEY_STORAGE) || '').trim();
-      if (!key || !lead) return;
+      if (!key || !state.leads.length || isBatchSyncing) return;
+
+      const targets = onlyUnsynced
+        ? state.leads.filter(l => !l.syncedToSheet)
+        : state.leads;
+
+      if (!targets.length) return;
+
+      isBatchSyncing = true;
+      const nowStr = new Date().toLocaleString([], {
+        year: 'numeric', month: '2-digit', day: '2-digit',
+        hour: '2-digit', minute: '2-digit', second: '2-digit'
+      });
+
+      const sessionId = cleanCellText(getTabSessionId());
+      const centerName = cleanCellText(state.centerName || key);
+      const cleanKey = cleanCellText(key);
+
       try {
-        const nowStr = new Date().toLocaleString([], {
-          year: 'numeric', month: '2-digit', day: '2-digit',
-          hour: '2-digit', minute: '2-digit', second: '2-digit'
+        // Fire all lead logs concurrently in one batch at the end instead of blocking every call
+        const requests = targets.map(lead => {
+          const q = new URLSearchParams({
+            action: 'log_lead',
+            align: 'left',
+            key: cleanKey,
+            sessionId,
+            centerName,
+            loggedAt: nowStr,
+            businessname: cleanCellText(lead.businessname),
+            ownername: cleanCellText(lead.ownername),
+            phone: cleanCellText(lead.phone),
+            address: cleanCellText(lead.address),
+            comment: cleanCellText(lead.comment),
+            email: cleanCellText(lead.email),
+            status: cleanCellText(lead.status || 'Completed'),
+            lastDialedAt: cleanCellText(lead.lastDialedAt || nowStr)
+          });
+          lead.syncedToSheet = true;
+          return fetch(`${LICENSE_SHEET_URL}?${q.toString()}`, { mode: 'no-cors', keepalive: true }).catch(() => {});
         });
-        const q = new URLSearchParams({
-          action: 'log_lead',
-          align: 'left',
-          key: cleanCellText(key),
-          sessionId: cleanCellText(getTabSessionId()),
-          centerName: cleanCellText(state.centerName || key),
-          loggedAt: cleanCellText(nowStr),
-          businessname: cleanCellText(lead.businessname),
-          ownername: cleanCellText(lead.ownername),
-          phone: cleanCellText(lead.phone),
-          address: cleanCellText(lead.address),
-          comment: cleanCellText(lead.comment),
-          email: cleanCellText(lead.email),
-          status: cleanCellText(lead.status || 'Completed'),
-          lastDialedAt: cleanCellText(lead.lastDialedAt || nowStr)
-        });
-        await fetch(`${LICENSE_SHEET_URL}?${q.toString()}`, { mode: 'no-cors' });
-      } catch (err) {}
+
+        saveState();
+        await Promise.allSettled(requests);
+      } finally {
+        isBatchSyncing = false;
+      }
     }
 
     let state = {
@@ -1909,6 +1841,13 @@ Apex Roofing | John Carter | +13055550142 | 742 Ocean Blvd, Miami | Interested i
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       } catch (e) {}
+    }
+
+    function scheduleSaveState() {
+      if (saveTimer) clearTimeout(saveTimer);
+      saveTimer = setTimeout(() => {
+        saveState();
+      }, 350);
     }
 
     function loadState() {
@@ -1952,7 +1891,6 @@ Apex Roofing | John Carter | +13055550142 | 742 Ocean Blvd, Miami | Interested i
       if (line.includes('\t')) {
         return line.split('\t').map(p => p.trim().replace(/^"|"$/g, ''));
       }
-      // Comma-separated row: businessname, ownername, phone, address (may contain commas), comment, email
       const rawCols = line.split(',').map(p => p.trim().replace(/^"|"$/g, ''));
       if (rawCols.length <= 6) {
         return rawCols;
@@ -1969,11 +1907,10 @@ Apex Roofing | John Carter | +13055550142 | 742 Ocean Blvd, Miami | Interested i
     function parseLines(text) {
       const lines = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
       const result = [];
-      for (const line of lines) {
-        const parts = parseRowPreserveAddressCommas(line);
+      for (let i = 0; i < lines.length; i++) {
+        const parts = parseRowPreserveAddressCommas(lines[i]);
         if (!parts.length || isHeaderRow(parts)) continue;
 
-        // Expected columns: businessname | ownername | phone | address | comment | email
         const businessname = parts[0] || '';
         const ownername = parts[1] || '';
         const phone = parts[2] || '';
@@ -1983,7 +1920,7 @@ Apex Roofing | John Carter | +13055550142 | 742 Ocean Blvd, Miami | Interested i
 
         if (businessname || phone || ownername || address || email) {
           result.push({
-            id: 'lead_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+            id: 'lead_' + Date.now() + '_' + i + '_' + Math.random().toString(36).slice(2, 6),
             businessname,
             ownername,
             phone,
@@ -1991,7 +1928,8 @@ Apex Roofing | John Carter | +13055550142 | 742 Ocean Blvd, Miami | Interested i
             comment,
             email,
             status: 'New',
-            lastDialedAt: null
+            lastDialedAt: null,
+            syncedToSheet: false
           });
         }
       }
@@ -2036,10 +1974,12 @@ Apex Roofing | John Carter | +13055550142 | 742 Ocean Blvd, Miami | Interested i
         comment: '',
         email: '',
         status: 'New',
-        lastDialedAt: null
+        lastDialedAt: null,
+        syncedToSheet: false
       }));
 
-      if (!state.leads.length) {
+      const wasEmpty = !state.leads.length;
+      if (wasEmpty) {
         state.leads = newLeads;
         state.currentIndex = 0;
         inputEl.value = '';
@@ -2047,6 +1987,7 @@ Apex Roofing | John Carter | +13055550142 | 742 Ocean Blvd, Miami | Interested i
         showWarn('');
         saveState();
         renderDialer();
+        dialCurrentLead();
         return;
       }
 
@@ -2090,6 +2031,8 @@ Apex Roofing | John Carter | +13055550142 | 742 Ocean Blvd, Miami | Interested i
       showWarn('');
       saveState();
       renderDialer();
+      // Immediately start dialing the first lead as soon as Start button is pressed
+      dialCurrentLead();
     }
 
     function injectLeads(mode) {
@@ -2098,7 +2041,8 @@ Apex Roofing | John Carter | +13055550142 | 742 Ocean Blvd, Miami | Interested i
         showWarn('Paste at least one lead in the Live Queue Injection box first.');
         return;
       }
-      if (!state.leads.length) {
+      const wasEmpty = !state.leads.length;
+      if (wasEmpty) {
         state.leads = added;
         state.currentIndex = 0;
       } else if (mode === 'next') {
@@ -2115,6 +2059,9 @@ Apex Roofing | John Carter | +13055550142 | 742 Ocean Blvd, Miami | Interested i
       showWarn('');
       saveState();
       renderDialer();
+      if (wasEmpty) {
+        dialCurrentLead();
+      }
     }
 
     function updateExtraQueueCount() {
@@ -2139,6 +2086,7 @@ Apex Roofing | John Carter | +13055550142 | 742 Ocean Blvd, Miami | Interested i
       state.callLocked = true;
       lead.lastDialedAt = new Date().toISOString();
       lead.status = 'Dialed';
+      lead.syncedToSheet = false;
       state.lastCall = {
         index: state.currentIndex,
         businessname: lead.businessname || 'Lead',
@@ -2156,22 +2104,21 @@ Apex Roofing | John Carter | +13055550142 | 742 Ocean Blvd, Miami | Interested i
       renderDialer();
     }
 
-    async function fireHangupWebhook(lead) {
+    function fireHangupWebhook(lead) {
       const url = document.getElementById('hangupWebhookUrl').value.trim() || state.webhookUrl;
       state.webhookUrl = url;
       if (!url || !lead) return;
-      try {
-        await fetch(url, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            event: 'call_hangup_next',
-            timestamp: new Date().toISOString(),
-            centerName: state.centerName || '',
-            lead
-          })
-        });
-      } catch (err) {}
+      fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        keepalive: true,
+        body: JSON.stringify({
+          event: 'call_hangup_next',
+          timestamp: new Date().toISOString(),
+          centerName: state.centerName || '',
+          lead
+        })
+      }).catch(() => {});
     }
 
     function hangupAndNext() {
@@ -2180,7 +2127,7 @@ Apex Roofing | John Carter | +13055550142 | 742 Ocean Blvd, Miami | Interested i
       if (current) {
         current.comment = document.getElementById('callNote').value.trim();
         if (current.status === 'New') current.status = 'Completed';
-        syncLeadToCenterSheet(current);
+        current.syncedToSheet = false;
         fireHangupWebhook(current);
       }
       state.callLocked = false;
@@ -2188,13 +2135,14 @@ Apex Roofing | John Carter | +13055550142 | 742 Ocean Blvd, Miami | Interested i
         state.currentIndex += 1;
         saveState();
         renderDialer();
-        setTimeout(() => {
-          dialCurrentLead();
-        }, 120);
+        // Instant smooth transition to the next call without network bottlenecks
+        requestAnimationFrame(() => dialCurrentLead());
       } else {
         showWarn('');
         saveState();
         renderDialer();
+        // Batch send all completed leads to Google Sheet in one single shot at the end of calls
+        syncAllLeadsBatchNow(true);
         notifyQueueCompleted(state.leads.length);
       }
     }
@@ -2244,6 +2192,7 @@ Apex Roofing | John Carter | +13055550142 | 742 Ocean Blvd, Miami | Interested i
       const lead = state.leads[state.currentIndex];
       if (!lead) return;
       lead.ownername = document.getElementById('editOwnerInput').value.trim();
+      lead.syncedToSheet = false;
       document.getElementById('ownerEditRow').style.display = 'none';
       saveState();
       renderDialer();
@@ -2293,7 +2242,8 @@ Apex Roofing | John Carter | +13055550142 | 742 Ocean Blvd, Miami | Interested i
       const lead = state.leads[state.currentIndex];
       if (!lead) return;
       lead.comment = document.getElementById('callNote').value;
-      saveState();
+      lead.syncedToSheet = false;
+      scheduleSaveState();
       const commentEl = document.getElementById('leadCommentVal');
       const trimmed = lead.comment.trim();
       if (trimmed) {
@@ -2461,7 +2411,7 @@ Apex Roofing | John Carter | +13055550142 | 742 Ocean Blvd, Miami | Interested i
           <div class="reminder-chip">
             <div class="reminder-chip-top">
               <span class="reminder-chip-time">${escapeHtml(timeStr)}</span>
-              <span class="reminder-countdown">${formatCountdown(r.time)}</span>
+              <span class="reminder-countdown" data-target="${r.time}">${formatCountdown(r.time)}</span>
             </div>
             <div class="reminder-chip-body">${escapeHtml(r.note)}</div>
             <div class="reminder-chip-sub" style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;">
@@ -2471,6 +2421,14 @@ Apex Roofing | John Carter | +13055550142 | 742 Ocean Blvd, Miami | Interested i
           </div>
         `;
       }).join('');
+    }
+
+    function updateReminderCountdownsOnly() {
+      const nodes = document.querySelectorAll('#reminderList .reminder-countdown[data-target]');
+      for (let i = 0; i < nodes.length; i++) {
+        const target = Number(nodes[i].getAttribute('data-target'));
+        nodes[i].textContent = formatCountdown(target);
+      }
     }
 
     function renderDueAlerts() {
@@ -2497,10 +2455,15 @@ Apex Roofing | John Carter | +13055550142 | 742 Ocean Blvd, Miami | Interested i
       }).join('');
     }
 
+    let lastDateStr = '';
     function tickClockAndReminders() {
       const now = new Date();
       document.getElementById('liveClockTime').textContent = now.toLocaleTimeString([], { hour12: true });
-      document.getElementById('liveClockDate').textContent = now.toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' });
+      const dateStr = now.toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' });
+      if (dateStr !== lastDateStr) {
+        lastDateStr = dateStr;
+        document.getElementById('liveClockDate').textContent = dateStr;
+      }
       const nowMs = now.getTime();
       let newlyDue = false;
       for (const r of state.reminders) {
@@ -2517,7 +2480,7 @@ Apex Roofing | John Carter | +13055550142 | 742 Ocean Blvd, Miami | Interested i
         saveState();
         renderDueAlerts();
       }
-      if (state.reminders.length) renderReminders();
+      if (state.reminders.length) updateReminderCountdownsOnly();
     }
 
     function requestReminderPermission() {
@@ -2610,6 +2573,11 @@ Apex Roofing | John Carter | +13055550142 | 742 Ocean Blvd, Miami | Interested i
         e.preventDefault();
         prevLead();
       }
+    });
+
+    // Ensure unsynced leads flush cleanly if tab is closed mid-way
+    window.addEventListener('beforeunload', () => {
+      syncAllLeadsBatchNow(true);
     });
 
     if (!sessionStorage.getItem(SESSION_KEY_STORAGE)) {
