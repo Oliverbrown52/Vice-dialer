@@ -3,8 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="author" content="azhar" />
-  <title>Phone.Systems Smart CRM Dialer — Vice VI Pro</title>
+  <title>Auto Dialing Smart CRM Dialer — Vice VI Pro</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
@@ -660,6 +659,51 @@
       box-shadow: 0 0 0 3px rgba(0, 240, 255, 0.15);
     }
 
+    .just-numbers-box {
+      margin-top: 14px;
+      padding: 13px 14px;
+      background: linear-gradient(135deg, rgba(255, 42, 133, 0.08) 0%, rgba(31, 15, 58, 0.72) 100%);
+      border: 1px solid rgba(255, 42, 133, 0.28);
+      border-radius: 14px;
+    }
+
+    .just-numbers-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #ff9ec7;
+    }
+
+    textarea#justNumbersInput {
+      width: 100%;
+      height: 70px;
+      margin-top: 8px;
+      background: var(--bg-input);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      padding: 10px 12px;
+      font-size: 12.5px;
+      font-family: 'JetBrains Mono', monospace;
+      border-radius: 11px;
+      resize: vertical;
+    }
+
+    textarea#justNumbersInput::placeholder {
+      color: var(--text-muted);
+    }
+
+    textarea#justNumbersInput:focus {
+      outline: none;
+      border-color: var(--vice-pink);
+      box-shadow: 0 0 0 3px rgba(255, 42, 133, 0.16);
+    }
+
     .inject-leads-box {
       margin-top: 14px;
       padding: 13px 14px;
@@ -1029,7 +1073,7 @@
     .owner-actions {
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 6px;
       flex-shrink: 0;
     }
 
@@ -1054,7 +1098,7 @@
       background: var(--grad-ai);
       border: 1px solid rgba(255, 42, 133, 0.55);
       color: #ffffff;
-      padding: 5px 10px;
+      padding: 6px 11px;
       font-size: 11px;
       border-radius: 8px;
       white-space: nowrap;
@@ -1070,7 +1114,7 @@
       background: rgba(0, 240, 255, 0.12);
       border: 1px solid rgba(0, 240, 255, 0.35);
       color: #a5f3fc;
-      padding: 5px 10px;
+      padding: 6px 11px;
       font-size: 11px;
       border-radius: 8px;
       white-space: nowrap;
@@ -1106,17 +1150,33 @@
       word-break: break-word;
     }
 
+    .field-box-comment {
+      grid-column: 1 / -1;
+      min-height: 112px;
+      align-items: stretch;
+    }
+
     .lead-comment-val {
-      font-size: 13.5px;
+      font-size: 14px;
       font-weight: 500;
       color: #f3e8ff;
       word-break: break-word;
-      line-height: 1.4;
+      line-height: 1.5;
+      min-height: 58px;
+      white-space: pre-wrap;
     }
 
     .lead-comment-empty {
       color: var(--text-muted);
       font-style: italic;
+    }
+
+    .lead-email-val {
+      font-size: 13.5px;
+      font-weight: 600;
+      font-family: 'JetBrains Mono', monospace;
+      color: #a5f3fc;
+      word-break: break-word;
     }
 
     .copy-btn {
@@ -1295,7 +1355,7 @@
     }
   </style>
 </head>
-<body data-owner="azhar">
+<body>
   <div id="accessGate">
     <div class="gate-card">
       <div class="gate-tag">VICE CRM PRO • LICENSE GATE</div>
@@ -1346,8 +1406,8 @@
 
   <div class="header-wrap">
     <div>
-      <h2>Phone.Systems Smart CRM Dialer — Vice VI Pro</h2>
-      <p class="hint">Paste leads as <code>Name | Phone | Address | Comment</code> (or comma/tab separated) and launch sequential <code>tel:</code> dialing.</p>
+      <h2>Auto Dialing Smart CRM Dialer — Vice VI Pro</h2>
+      <p class="hint">Format: <code>businessname | ownername | phone | address | comment | email</code> (or tab/comma separated) with sequential <code>tel:</code> dialing.</p>
     </div>
     <div class="header-right">
       <div class="live-clock-box">
@@ -1357,7 +1417,7 @@
           <div id="liveClockDate" class="clock-date">Loading...</div>
         </div>
       </div>
-      <span id="centerBadge" class="brand-pill">Owner: Azhar</span>
+      <span id="centerBadge" class="brand-pill">CRM Dialer</span>
       <button type="button" id="notifBtn" class="notif-btn" onclick="requestReminderPermission()">Enable Alerts</button>
     </div>
   </div>
@@ -1403,18 +1463,30 @@
     <main class="main-col">
       <section class="setup-panel">
         <textarea id="rawData" placeholder="Example:
-Alex Mercer | +13055550142 | 742 Ocean Blvd, Miami | Interested in enterprise plan
-Elena Vance | +13055550199 | 1200 Brickell Ave | Requested callback after 3 PM"></textarea>
+businessname | ownername | phone | address | comment | email
+Apex Roofing | John Carter | +13055550142 | 742 Ocean Blvd, Miami | Interested in quote | john@apexroofing.com"></textarea>
 
         <div class="inject-leads-box">
           <div class="inject-leads-head">
             <span>Live Queue Injection</span>
             <span id="extraQueueCount">0 queued</span>
           </div>
-          <textarea id="extraLeadsData" placeholder="Paste additional leads to queue up while dialing..."></textarea>
+          <textarea id="extraLeadsData" placeholder="Paste additional rows: businessname | ownername | phone | address | comment | email"></textarea>
           <div class="inject-actions">
             <button type="button" class="btn-inject-next" onclick="injectLeads('next')">Insert Right After Current</button>
             <button type="button" class="btn-inject-end" onclick="injectLeads('end')">Append to End of Queue</button>
+          </div>
+        </div>
+
+        <div class="just-numbers-box">
+          <div class="just-numbers-head">
+            <span>Just Numbers Queue</span>
+            <span id="justNumbersCount">0 numbers</span>
+          </div>
+          <textarea id="justNumbersInput" placeholder="Paste phone numbers only (one per line, or separated by commas/spaces), e.g.:&#10;+13055550199&#10;+13055550200"></textarea>
+          <div class="inject-actions">
+            <button type="button" class="btn-inject-next" onclick="addJustNumbers('next')">Insert Right After Current</button>
+            <button type="button" class="btn-inject-end" onclick="addJustNumbers('end')">Append to End of Queue</button>
           </div>
         </div>
 
@@ -1451,30 +1523,30 @@ Elena Vance | +13055550199 | 1200 Brickell Ave | Requested callback after 3 PM">
         <div class="lead-fields-grid">
           <div class="field-box">
             <div class="field-meta">
-              <span class="field-label">Lead Name</span>
-              <div id="leadNameVal" class="lead-name-val">—</div>
+              <span class="field-label">businessname</span>
+              <div id="leadBusinessVal" class="lead-name-val">—</div>
             </div>
-            <button type="button" class="copy-btn" onclick="copyField('name')">Copy</button>
+            <button type="button" class="copy-btn" onclick="copyField('businessname')">Copy</button>
           </div>
 
           <div class="field-box field-box-owner">
             <div class="field-meta">
-              <span class="field-label">Assigned Owner</span>
-              <div id="leadOwnerVal" class="lead-owner-val">azhar</div>
+              <span class="field-label">ownername</span>
+              <div id="leadOwnerVal" class="lead-owner-val">—</div>
               <div id="ownerEditRow" class="owner-edit-row" style="display:none;">
-                <input type="text" id="editOwnerInput" placeholder="Owner name..." onkeydown="if(event.key==='Enter') saveOwnerEdit();" />
+                <input type="text" id="editOwnerInput" placeholder="ownername..." onkeydown="if(event.key==='Enter') saveOwnerEdit();" />
                 <button type="button" class="search-btn" onclick="saveOwnerEdit()">Save</button>
               </div>
             </div>
             <div class="owner-actions">
-              <button type="button" id="editOwnerBtn" class="search-btn-alt" onclick="toggleOwnerEdit()">Edit</button>
-              <button type="button" class="search-btn" onclick="searchCurrentLead()">Lookup</button>
+              <button type="button" class="search-btn" onclick="findOwnerAndCeoAI()">Google AI Owner &amp; CEO</button>
+              <button type="button" class="search-btn-alt" onclick="openBusinessGooglePage()">Google Business</button>
             </div>
           </div>
 
           <div class="field-box">
             <div class="field-meta">
-              <span class="field-label">Phone Number</span>
+              <span class="field-label">phone</span>
               <div id="leadPhoneVal" class="lead-phone-val">—</div>
             </div>
             <button type="button" class="copy-btn" onclick="copyField('phone')">Copy</button>
@@ -1482,18 +1554,26 @@ Elena Vance | +13055550199 | 1200 Brickell Ave | Requested callback after 3 PM">
 
           <div class="field-box">
             <div class="field-meta">
-              <span class="field-label">Address / Location</span>
+              <span class="field-label">address</span>
               <div id="leadAddressVal" class="lead-address-val">—</div>
             </div>
             <button type="button" class="copy-btn" onclick="copyField('address')">Copy</button>
           </div>
 
-          <div class="field-box field-box-full">
+          <div class="field-box field-box-comment">
             <div class="field-meta">
-              <span class="field-label">Lead Comment &amp; Disposition Notes</span>
+              <span class="field-label">comment</span>
               <div id="leadCommentVal" class="lead-comment-val lead-comment-empty">No notes recorded yet.</div>
             </div>
             <button type="button" class="copy-btn" onclick="copyField('comment')">Copy</button>
+          </div>
+
+          <div class="field-box">
+            <div class="field-meta">
+              <span class="field-label">email</span>
+              <div id="leadEmailVal" class="lead-email-val">—</div>
+            </div>
+            <button type="button" class="copy-btn" onclick="copyField('email')">Copy</button>
           </div>
         </div>
 
@@ -1507,7 +1587,7 @@ Elena Vance | +13055550199 | 1200 Brickell Ave | Requested callback after 3 PM">
           <button type="button" class="tag-btn" onclick="appendTag('DNC')">DNC</button>
         </div>
 
-        <input type="text" id="callNote" placeholder="Type call notes or disposition summary..." oninput="syncCurrentNote()" onkeydown="if(event.key==='Enter' && !event.shiftKey){ event.preventDefault(); hangupAndNext(); }" />
+        <input type="text" id="callNote" placeholder="Type call notes or comment..." oninput="syncCurrentNote()" onkeydown="if(event.key==='Enter' && !event.shiftKey){ event.preventDefault(); hangupAndNext(); }" />
 
         <div class="action-cluster">
           <button type="button" id="prevBtn" class="btn-prev" onclick="prevLead()">Previous</button>
@@ -1537,7 +1617,7 @@ Elena Vance | +13055550199 | 1200 Brickell Ave | Requested callback after 3 PM">
   <script>
     const LICENSE_SHEET_URL = 'https://script.google.com/macros/s/AKfycbyDBQTus0guIa_r6qaoHXXIKIUdX6yi3IP1bQD7Ctzb-h4MvoI0Xg7Js2BdlOllReIF/exec';
     const SESSION_KEY_STORAGE = 'vice_crm_verified_key';
-    const STORAGE_KEY = 'vice_crm_dialer_state_v1';
+    const STORAGE_KEY = 'vice_crm_dialer_state_v2';
 
     document.addEventListener('contextmenu', e => e.preventDefault());
     document.addEventListener('keydown', e => {
@@ -1587,8 +1667,7 @@ Elena Vance | +13055550199 | 1200 Brickell Ave | Requested callback after 3 PM">
           sessionStorage.setItem(SESSION_KEY_STORAGE, key);
           document.getElementById('accessGate').style.display = 'none';
           if (data.centerName) {
-            state.defaultOwner = data.centerName;
-            document.body.dataset.owner = data.centerName;
+            state.centerName = data.centerName;
             document.getElementById('centerBadge').textContent = data.centerName;
             saveState();
             renderDialer();
@@ -1612,13 +1691,14 @@ Elena Vance | +13055550199 | 1200 Brickell Ave | Requested callback after 3 PM">
         const q = new URLSearchParams({
           action: 'log_lead',
           key: key,
-          centerName: state.defaultOwner || lead.owner || '',
-          name: lead.name || '',
+          centerName: state.centerName || '',
+          businessname: lead.businessname || '',
+          ownername: lead.ownername || '',
           phone: lead.phone || '',
           address: lead.address || '',
-          owner: lead.owner || state.defaultOwner || '',
-          status: lead.status || '',
           comment: lead.comment || '',
+          email: lead.email || '',
+          status: lead.status || '',
           lastDialedAt: lead.lastDialedAt || ''
         });
         await fetch(`${LICENSE_SHEET_URL}?${q.toString()}`, { mode: 'no-cors' });
@@ -1633,7 +1713,7 @@ Elena Vance | +13055550199 | 1200 Brickell Ave | Requested callback after 3 PM">
       reminders: [],
       triggeredIds: [],
       webhookUrl: '',
-      defaultOwner: document.body.dataset.owner || 'azhar'
+      centerName: 'CRM Dialer'
     };
 
     let dueRemindersQueue = [];
@@ -1655,8 +1735,8 @@ Elena Vance | +13055550199 | 1200 Brickell Ave | Requested callback after 3 PM">
       if (state.webhookUrl) {
         document.getElementById('hangupWebhookUrl').value = state.webhookUrl;
       }
-      if (state.defaultOwner && state.defaultOwner !== 'azhar') {
-        document.getElementById('centerBadge').textContent = state.defaultOwner;
+      if (state.centerName) {
+        document.getElementById('centerBadge').textContent = state.centerName;
       }
     }
 
@@ -1671,24 +1751,56 @@ Elena Vance | +13055550199 | 1200 Brickell Ave | Requested callback after 3 PM">
       box.textContent = msg;
     }
 
-    function parseLines(text, fallbackOwner) {
+    function isHeaderRow(parts) {
+      const joined = parts.join('|').toLowerCase().replace(/\s+/g, '');
+      return joined.startsWith('businessname|ownername|phone');
+    }
+
+    function parseRowPreserveAddressCommas(line) {
+      if (line.includes('|')) {
+        return line.split('|').map(p => p.trim().replace(/^"|"$/g, ''));
+      }
+      if (line.includes('\t')) {
+        return line.split('\t').map(p => p.trim().replace(/^"|"$/g, ''));
+      }
+      // Comma-separated row: businessname, ownername, phone, address (may contain commas), comment, email
+      const rawCols = line.split(',').map(p => p.trim().replace(/^"|"$/g, ''));
+      if (rawCols.length <= 6) {
+        return rawCols;
+      }
+      const businessname = rawCols[0] || '';
+      const ownername = rawCols[1] || '';
+      const phone = rawCols[2] || '';
+      const email = rawCols[rawCols.length - 1] || '';
+      const comment = rawCols[rawCols.length - 2] || '';
+      const address = rawCols.slice(3, rawCols.length - 2).join(', ');
+      return [businessname, ownername, phone, address, comment, email];
+    }
+
+    function parseLines(text) {
       const lines = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
       const result = [];
       for (const line of lines) {
-        let parts = line.includes('|') ? line.split('|') : line.split(/\t|,(?=(?:[^"]*"[^"]*")*[^"]*$)/);
-        parts = parts.map(p => p.trim().replace(/^"|"$/g, ''));
-        const name = parts[0] || 'Unknown Lead';
-        const phone = parts[1] || '';
-        const address = parts[2] || '';
-        const comment = parts.slice(3).join(' | ') || '';
-        if (phone || name !== 'Unknown Lead') {
+        const parts = parseRowPreserveAddressCommas(line);
+        if (!parts.length || isHeaderRow(parts)) continue;
+
+        // Expected columns: businessname | ownername | phone | address | comment | email
+        const businessname = parts[0] || '';
+        const ownername = parts[1] || '';
+        const phone = parts[2] || '';
+        const address = parts[3] || '';
+        const comment = parts[4] || '';
+        const email = parts.slice(5).join(' | ') || '';
+
+        if (businessname || phone || ownername || address || email) {
           result.push({
             id: 'lead_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
-            name,
+            businessname,
+            ownername,
             phone,
             address,
             comment,
-            owner: fallbackOwner || state.defaultOwner || 'azhar',
+            email,
             status: 'New',
             lastDialedAt: null
           });
@@ -1697,11 +1809,78 @@ Elena Vance | +13055550199 | 1200 Brickell Ave | Requested callback after 3 PM">
       return result;
     }
 
+    function parseJustNumbers(text) {
+      const matches = String(text || '').match(/\+?\d[\d\s().-]{5,}\d/g) || [];
+      const seen = new Set();
+      const numbers = [];
+      for (const raw of matches) {
+        const cleaned = raw.replace(/[^+\d]/g, '');
+        const digitsOnly = cleaned.replace(/\D/g, '');
+        if (digitsOnly.length >= 7 && !seen.has(cleaned)) {
+          seen.add(cleaned);
+          numbers.push(cleaned);
+        }
+      }
+      return numbers;
+    }
+
+    function updateJustNumbersCount() {
+      const el = document.getElementById('justNumbersCount');
+      if (!el) return;
+      const count = parseJustNumbers(document.getElementById('justNumbersInput').value).length;
+      el.textContent = `${count} ${count === 1 ? 'number' : 'numbers'}`;
+    }
+
+    function addJustNumbers(mode) {
+      const inputEl = document.getElementById('justNumbersInput');
+      const nums = parseJustNumbers(inputEl.value);
+      if (!nums.length) {
+        showWarn('Please enter at least one valid phone number in Just Numbers.');
+        return;
+      }
+      const newLeads = nums.map((phone, idx) => ({
+        id: 'lead_' + Date.now() + '_' + idx + '_' + Math.random().toString(36).slice(2, 6),
+        businessname: `Number Lead #${idx + 1}`,
+        ownername: '',
+        phone,
+        address: '',
+        comment: '',
+        email: '',
+        status: 'New',
+        lastDialedAt: null
+      }));
+
+      if (!state.leads.length) {
+        state.leads = newLeads;
+        state.currentIndex = 0;
+        inputEl.value = '';
+        updateJustNumbersCount();
+        showWarn('');
+        saveState();
+        renderDialer();
+        return;
+      }
+
+      if (mode === 'next') {
+        const insertAt = Math.min(state.currentIndex + 1, state.leads.length);
+        state.leads.splice(insertAt, 0, ...newLeads);
+      } else {
+        state.leads.push(...newLeads);
+      }
+
+      inputEl.value = '';
+      updateJustNumbersCount();
+      showWarn('');
+      saveState();
+      renderDialer();
+    }
+
     function loadSampleLeads() {
       document.getElementById('rawData').value = [
-        'Aria Montgomery | +13055550118 | 880 Collins Ave, Miami Beach | Asked for pricing deck',
-        'Julian Mercer | +13055550164 | 450 SW 7th St, Miami | Wants afternoon callback',
-        'Sora Takahashi | +13055550182 | 2100 NW 2nd Ave, Wynwood | High-intent multi-seat buyer'
+        'businessname | ownername | phone | address | comment | email',
+        'Apex Roofing Solutions | | +13055550118 | 880 Collins Ave, Miami Beach | Asked for pricing deck | info@apexroofing.com',
+        'Blue Ridge Dental Care | | +13055550164 | 450 SW 7th St, Miami | Wants afternoon callback | frontdesk@blueridgedental.com',
+        'Summit Freight Logistics | | +13055550182 | 2100 NW 2nd Ave, Wynwood | High-intent multi-seat buyer | dispatch@summitfreight.com'
       ].join('\n');
       showWarn('');
     }
@@ -1709,7 +1888,7 @@ Elena Vance | +13055550199 | 1200 Brickell Ave | Requested callback after 3 PM">
     function startDialer() {
       const raw = document.getElementById('rawData').value;
       state.webhookUrl = document.getElementById('hangupWebhookUrl').value.trim();
-      const parsed = parseLines(raw, state.defaultOwner);
+      const parsed = parseLines(raw);
       if (!parsed.length) {
         showWarn('Please enter at least one valid lead row before starting.');
         return;
@@ -1723,7 +1902,7 @@ Elena Vance | +13055550199 | 1200 Brickell Ave | Requested callback after 3 PM">
     }
 
     function injectLeads(mode) {
-      const added = parseLines(document.getElementById('extraLeadsData').value, state.defaultOwner);
+      const added = parseLines(document.getElementById('extraLeadsData').value);
       if (!added.length) {
         showWarn('Paste at least one lead in the Live Queue Injection box first.');
         return;
@@ -1738,7 +1917,9 @@ Elena Vance | +13055550199 | 1200 Brickell Ave | Requested callback after 3 PM">
         state.leads.push(...added);
       }
       document.getElementById('extraLeadsData').value = '';
+      document.getElementById('justNumbersInput').value = '';
       updateExtraQueueCount();
+      updateJustNumbersCount();
       showWarn('');
       saveState();
       renderDialer();
@@ -1746,7 +1927,7 @@ Elena Vance | +13055550199 | 1200 Brickell Ave | Requested callback after 3 PM">
 
     function updateExtraQueueCount() {
       const text = document.getElementById('extraLeadsData').value;
-      const count = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean).length;
+      const count = parseLines(text).length;
       document.getElementById('extraQueueCount').textContent = `${count} queued`;
     }
 
@@ -1768,7 +1949,7 @@ Elena Vance | +13055550199 | 1200 Brickell Ave | Requested callback after 3 PM">
       lead.status = 'Dialed';
       state.lastCall = {
         index: state.currentIndex,
-        name: lead.name,
+        businessname: lead.businessname || 'Lead',
         phone: lead.phone,
         at: lead.lastDialedAt
       };
@@ -1794,7 +1975,7 @@ Elena Vance | +13055550199 | 1200 Brickell Ave | Requested callback after 3 PM">
           body: JSON.stringify({
             event: 'call_hangup_next',
             timestamp: new Date().toISOString(),
-            owner: lead.owner,
+            centerName: state.centerName || '',
             lead
           })
         });
@@ -1813,11 +1994,16 @@ Elena Vance | +13055550199 | 1200 Brickell Ave | Requested callback after 3 PM">
       state.callLocked = false;
       if (state.currentIndex < state.leads.length - 1) {
         state.currentIndex += 1;
+        saveState();
+        renderDialer();
+        setTimeout(() => {
+          dialCurrentLead();
+        }, 120);
       } else {
         showWarn('Reached the end of the current lead queue.');
+        saveState();
+        renderDialer();
       }
-      saveState();
-      renderDialer();
     }
 
     function prevLead() {
@@ -1856,7 +2042,7 @@ Elena Vance | +13055550199 | 1200 Brickell Ave | Requested callback after 3 PM">
       const isOpen = row.style.display !== 'none';
       row.style.display = isOpen ? 'none' : 'flex';
       if (!isOpen) {
-        input.value = lead.owner || state.defaultOwner || 'azhar';
+        input.value = lead.ownername || '';
         input.focus();
       }
     }
@@ -1864,31 +2050,38 @@ Elena Vance | +13055550199 | 1200 Brickell Ave | Requested callback after 3 PM">
     function saveOwnerEdit() {
       const lead = state.leads[state.currentIndex];
       if (!lead) return;
-      const val = document.getElementById('editOwnerInput').value.trim();
-      if (val) {
-        lead.owner = val;
-        state.defaultOwner = val;
-      }
+      lead.ownername = document.getElementById('editOwnerInput').value.trim();
       document.getElementById('ownerEditRow').style.display = 'none';
       saveState();
       renderDialer();
     }
 
-    function searchCurrentLead() {
+    function findOwnerAndCeoAI() {
       const lead = state.leads[state.currentIndex];
       if (!lead) return;
-      const q = encodeURIComponent(`${lead.name} ${lead.phone}`.trim());
-      window.open(`https://www.google.com/search?q=${q}`, '_blank', 'noopener,noreferrer');
+      const query = `${lead.businessname || ''} ${lead.address || ''} owner CEO founder`.trim();
+      const url = `https://www.google.com/search?udm=50&q=${encodeURIComponent(query)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    function openBusinessGooglePage() {
+      const lead = state.leads[state.currentIndex];
+      if (!lead) return;
+      const query = `${lead.businessname || ''} ${lead.address || ''}`.trim();
+      const url = `https://www.google.com/search?q=${encodeURIComponent(query)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
     }
 
     function copyField(field) {
       const lead = state.leads[state.currentIndex];
       if (!lead) return;
       const map = {
-        name: lead.name,
+        businessname: lead.businessname,
+        ownername: lead.ownername,
         phone: lead.phone,
         address: lead.address,
-        comment: document.getElementById('callNote').value.trim() || lead.comment
+        comment: document.getElementById('callNote').value.trim() || lead.comment,
+        email: lead.email
       };
       const text = map[field] || '';
       if (text) navigator.clipboard?.writeText(text).catch(() => {});
@@ -1946,15 +2139,15 @@ Elena Vance | +13055550199 | 1200 Brickell Ave | Requested callback after 3 PM">
         prevBar.style.display = 'flex';
         document.getElementById('prevCallInfo').innerHTML = `
           <span class="prev-call-badge">Last Dialed</span>
-          <span>${escapeHtml(state.lastCall.name)}</span>
+          <span>${escapeHtml(state.lastCall.businessname)}</span>
           <span class="prev-call-num">${escapeHtml(state.lastCall.phone)}</span>
         `;
       } else {
         prevBar.style.display = 'none';
       }
 
-      document.getElementById('leadNameVal').textContent = lead.name || '—';
-      document.getElementById('leadOwnerVal').textContent = lead.owner || state.defaultOwner || 'azhar';
+      document.getElementById('leadBusinessVal').textContent = lead.businessname || '—';
+      document.getElementById('leadOwnerVal').textContent = lead.ownername || '—';
 
       const cleanPhone = sanitizeTel(lead.phone);
       const phoneEl = document.getElementById('leadPhoneVal');
@@ -1975,6 +2168,7 @@ Elena Vance | +13055550199 | 1200 Brickell Ave | Requested callback after 3 PM">
         commentEl.classList.add('lead-comment-empty');
       }
 
+      document.getElementById('leadEmailVal').textContent = lead.email || '—';
       document.getElementById('callNote').value = lead.comment || '';
       document.getElementById('prevBtn').disabled = state.currentIndex <= 0;
     }
@@ -1990,14 +2184,16 @@ Elena Vance | +13055550199 | 1200 Brickell Ave | Requested callback after 3 PM">
       const lead = state.leads[state.currentIndex];
       const noteInput = document.getElementById('reminderNoteInput');
       if (!noteInput.value.trim() && lead) {
-        noteInput.value = `Callback: ${lead.name} (${lead.phone || 'no number'})`;
+        const label = lead.businessname || lead.ownername || 'Lead';
+        noteInput.value = `Callback: ${label} (${lead.phone || 'no number'})`;
       }
     }
 
     function quickRemindCurrentLead(minutes) {
       const lead = state.leads[state.currentIndex];
       const when = new Date(Date.now() + minutes * 60000).getTime();
-      const note = lead ? `Callback: ${lead.name} (${lead.phone})` : `Quick ${minutes}m callback`;
+      const label = lead ? (lead.businessname || lead.ownername || 'Lead') : '';
+      const note = lead ? `Callback: ${label} (${lead.phone})` : `Quick ${minutes}m callback`;
       state.reminders.push({
         id: 'rem_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
         time: when,
@@ -2021,10 +2217,11 @@ Elena Vance | +13055550199 | 1200 Brickell Ave | Requested callback after 3 PM">
         return;
       }
       const lead = state.leads[state.currentIndex];
+      const label = lead ? (lead.businessname || lead.ownername || 'lead') : 'lead';
       state.reminders.push({
         id: 'rem_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
         time: ts,
-        note: noteVal || (lead ? `Follow up with ${lead.name}` : 'Scheduled call reminder'),
+        note: noteVal || (lead ? `Follow up with ${label}` : 'Scheduled call reminder'),
         phone: lead ? lead.phone : ''
       });
       document.getElementById('reminderNoteInput').value = '';
@@ -2143,9 +2340,9 @@ Elena Vance | +13055550199 | 1200 Brickell Ave | Requested callback after 3 PM">
 
     function exportLeadsCSV() {
       if (!state.leads.length) return;
-      const header = ['Name', 'Phone', 'Address', 'Owner', 'Status', 'Comment', 'LastDialedAt'];
+      const header = ['businessname', 'ownername', 'phone', 'address', 'comment', 'email', 'status', 'lastDialedAt'];
       const rows = state.leads.map(l =>
-        [l.name, l.phone, l.address, l.owner, l.status, l.comment, l.lastDialedAt || '']
+        [l.businessname, l.ownername, l.phone, l.address, l.comment, l.email, l.status, l.lastDialedAt || '']
           .map(v => `"${String(v || '').replace(/"/g, '""')}"`)
           .join(',')
       );
@@ -2176,7 +2373,7 @@ Elena Vance | +13055550199 | 1200 Brickell Ave | Requested callback after 3 PM">
         reminders: [],
         triggeredIds: [],
         webhookUrl: '',
-        defaultOwner: document.body.dataset.owner || 'azhar'
+        centerName: state.centerName || 'CRM Dialer'
       };
       dueRemindersQueue = [];
       document.getElementById('rawData').value = '';
@@ -2200,6 +2397,7 @@ Elena Vance | +13055550199 | 1200 Brickell Ave | Requested callback after 3 PM">
     }
 
     document.getElementById('extraLeadsData').addEventListener('input', updateExtraQueueCount);
+    document.getElementById('justNumbersInput').addEventListener('input', updateJustNumbersCount);
 
     document.addEventListener('keydown', (e) => {
       if (!e.altKey) return;
