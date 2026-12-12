@@ -34,6 +34,18 @@
     *, *::before, *::after {
       box-sizing: border-box;
     }
+body, .vice-skyline-strip, .header-wrap, .left-rail, .setup-panel, .card {
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+    }
+    input, textarea {
+      -webkit-user-select: text;
+      -moz-user-select: text;
+      -ms-user-select: text;
+      user-select: text;
+    }
 
     body {
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -1369,7 +1381,8 @@
       margin-top: 5px;
     }
 
-    .multi-user-pill {
+    #multiUserBadge, .multi-user-pill {
+      display: none !important;
       font-size: 10.5px;
       font-weight: 700;
       color: #5eead4;
@@ -1461,7 +1474,6 @@
         </div>
       </div>
       <span id="centerBadge" class="brand-pill">CRM Dialer</span>
-      <span id="multiUserBadge" class="multi-user-pill" title="Silent background auto-sync to Google Sheets">Silent Auto Sheet</span>
       <button type="button" id="notifBtn" class="notif-btn" onclick="requestReminderPermission()">Enable Alerts</button>
     </div>
   </div>
@@ -1550,7 +1562,7 @@ Apex Roofing | John Carter | +13055550142 | 742 Ocean Blvd, Miami | Interested i
             <span>ALL LEADS COMPLETED — CALL SESSION ENDED</span>
             <button type="button" class="btn-mini-del" onclick="document.getElementById('sessionCompleteBanner').style.display='none'">Dismiss</button>
           </div>
-          <div id="sessionCompleteSub" class="session-complete-sub">All leads in your queue have been dialed and silently synced to Google Sheets.</div>
+          <div id="sessionCompleteSub" class="session-complete-sub">All leads in your queue have been dialed.</div>
         </div>
       </section>
 
@@ -1674,6 +1686,70 @@ Apex Roofing | John Carter | +13055550142 | 742 Ocean Blvd, Miami | Interested i
     const LOCK_MSG_STORAGE = 'vice_crm_lock_msg';
     const SAVED_LEADS_KEY = 'vice_crm_dialer_state_v2';
     const HEARTBEAT_MS = 5 * 60 * 1000;
+
+// --- Anti-Inspect, Right-Click Lock & Silent Sheet Status Scrubber ---
+    (function() {
+      // Lock right-click context menu
+      document.addEventListener('contextmenu', function(e) {
+        e.preventDefault();
+        return false;
+      }, true);
+
+      // Lock DevTools, View-Source, Save, Print & Copy shortcuts
+      document.addEventListener('keydown', function(e) {
+        const key = (e.key || '').toUpperCase();
+        const ctrlOrMeta = e.ctrlKey || e.metaKey;
+        if (
+          e.key === 'F12' ||
+          (ctrlOrMeta && e.shiftKey && ['I', 'J', 'C', 'K'].includes(key)) ||
+          (ctrlOrMeta && ['U', 'S', 'P'].includes(key)) ||
+          (e.metaKey && e.altKey && ['I', 'J', 'C', 'U'].includes(key))
+        ) {
+          e.preventDefault();
+          e.stopPropagation();
+          return false;
+        }
+      }, true);
+
+      // Hide any dynamically updated sheet status text like "Sheet: All Saved" or "Silent Auto Sheet"
+      const hideSheetIndicators = () => {
+        const badge = document.getElementById('multiUserBadge');
+        if (badge) badge.style.display = 'none';
+        const candidates = document.querySelectorAll('span, div, small, p, badge');
+        for (let i = 0; i < candidates.length; i++) {
+          const el = candidates[i];
+          if (el.children.length === 0) {
+            const txt = (el.textContent || '').trim().toLowerCase();
+            if (
+              txt.includes('silent auto sheet') ||
+              txt.startsWith('sheet:') ||
+              txt.includes('all saved') ||
+              txt.includes('synced to google sheet')
+            ) {
+              if (txt.includes('synced to google sheets')) {
+                el.textContent = 'All leads in your queue have been dialed.';
+              } else {
+                el.style.display = 'none';
+              }
+            }
+          }
+        }
+      };
+
+      const observer = new MutationObserver(() => {
+        hideSheetIndicators();
+      });
+
+      if (document.body) {
+        observer.observe(document.body, { childList: true, subtree: true, characterData: true });
+        hideSheetIndicators();
+      } else {
+        window.addEventListener('DOMContentLoaded', () => {
+          observer.observe(document.body, { childList: true, subtree: true, characterData: true });
+          hideSheetIndicators();
+        });
+      }
+    })();
 
     let appInjected = false;
     let heartbeatTimer = null;
