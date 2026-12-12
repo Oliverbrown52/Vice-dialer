@@ -1715,16 +1715,48 @@ Apex Roofing | John Carter | +13055550142 | 742 Ocean Blvd, Miami | Interested i
       const timer = setTimeout(() => ctrl.abort(), 25000);
       try {
         const res = await fetch(`${LICENSE_SHEET_URL}?${q.toString()}`, { signal: ctrl.signal });
-        return await res.json();
+        const txt = await res.text();
+        try {
+          return JSON.parse(txt);
+        } catch (parseErr) {
+          const snippet = txt.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 140);
+          throw new Error('HTTP ' + res.status + ' - server did not send JSON: ' + (snippet || '(empty reply)'));
+        }
       } finally {
         clearTimeout(timer);
       }
     }
 
-    function injectApp(code) {
+    // The server sends the dialer code base64-encoded between @@START:n@@ and @@END@@ markers
+    // so that Apps Script cannot alter it on the way. Plain code is still accepted.
+    function decodeAppPayload(raw) {
+      const m = String(raw).match(/@@START:(\d+)@@([\s\S]*?)@@END@@/);
+      if (!m) return String(raw);
+      const b64 = m[2].replace(/[^A-Za-z0-9+\/=]/g, '');
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      const text = new TextDecoder('utf-8').decode(bytes);
+      if (text.length !== Number(m[1])) {
+        throw new Error('App file decode mismatch (expected ' + m[1] + ' characters, got ' + text.length + '). Re-paste app.html fully.');
+      }
+      return text;
+    }
+
+    function injectApp(rawCode) {
+      const code = decodeAppPayload(rawCode);
+      const info = ' (received ' + code.length + ' characters, ends with: "' + code.slice(-45).replace(/\s+/g, ' ') + '")';
+      try {
+        new Function(code);
+      } catch (e) {
+        throw new Error('App file from server is broken: ' + e.message + info);
+      }
       const s = document.createElement('script');
       s.textContent = code;
       document.body.appendChild(s);
+      if (typeof onLicenseAccepted !== 'function') {
+        throw new Error('App file from server is incomplete' + info);
+      }
       appInjected = true;
     }
 
@@ -1769,7 +1801,8 @@ Apex Roofing | John Carter | +13055550142 | 742 Ocean Blvd, Miami | Interested i
           errEl.textContent = (data && data.message) || 'Invalid or disabled key.';
         }
       } catch (e) {
-        errEl.textContent = 'Could not verify key. Check your internet connection and try again.';
+        const why = (e && e.name === 'AbortError') ? 'server took too long (timeout)' : String((e && e.message) || e);
+        errEl.textContent = 'Could not verify key. Check your internet connection and try again. [Details: ' + why + ']';
       } finally {
         btn.disabled = false;
         btn.textContent = 'Unlock Dialer';
